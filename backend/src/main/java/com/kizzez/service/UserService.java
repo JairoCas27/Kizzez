@@ -68,7 +68,6 @@ public class UserService {
             .orElseThrow(() -> new RuntimeException("Role not found: " + userDto.getRole()));
         user.setRole(role);
         
-        // Set default password (should be changed by user)
         user.setPassword(passwordEncoder.encode("default123"));
         
         User savedUser = userRepository.save(user);
@@ -103,7 +102,8 @@ public class UserService {
     }
     
     public Page<UserDto> searchUsers(String search, Pageable pageable) {
-        return userRepository.searchUsers(search, pageable)
+        return userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrUsernameContainingIgnoreCaseOrEmailContainingIgnoreCase(
+            search, search, search, search, pageable)
             .map(this::convertToDto);
     }
     
@@ -114,7 +114,7 @@ public class UserService {
     }
     
     public long countActiveUsers() {
-        return userRepository.countActiveUsers();
+        return userRepository.countByIsActiveTrue();
     }
     
     public UserDto changePassword(Long userId, String currentPassword, String newPassword) {

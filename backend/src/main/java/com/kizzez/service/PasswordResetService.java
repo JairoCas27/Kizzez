@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -31,7 +33,9 @@ public class PasswordResetService {
             .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con email: " + email));
         
         // Invalidar tokens previos
-        tokenRepository.invalidateUserTokens(user);
+        List<PasswordResetToken> userTokens = tokenRepository.findByUser(user);
+        userTokens.forEach(token -> token.setUsed(true));
+        tokenRepository.saveAll(userTokens);
         
         // Crear nuevo token
         String token = generateUniqueToken();
@@ -60,28 +64,24 @@ public class PasswordResetService {
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
         
-        // Marcar token como usado
         resetToken.setUsed(true);
         tokenRepository.save(resetToken);
         
-        // Enviar email de confirmación
         emailService.sendPasswordResetSuccessEmail(user.getEmail(), user.getUsername());
     }
     
     public boolean validateToken(String token) {
-        return tokenRepository.findByTokenAndUsedFalse(token)
-            .map(t -> !t.isExpired())
-            .orElse(false);
+        Optional<PasswordResetToken> resetToken = tokenRepository.findByTokenAndUsedFalse(token);
+        return resetToken.map(t -> !t.isExpired()).orElse(false);
     }
     
     private String generateUniqueToken() {
         return UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
     }
     
-    // Limpiar tokens expirados cada hora
     @Scheduled(cron = "0 0 * * * *")
     @Transactional
     public void cleanupExpiredTokens() {
-        tokenRepository.deleteExpiredTokens();
+        tokenRepository.deleteByExpiryDateBefore(LocalDateTime.now());
     }
 }

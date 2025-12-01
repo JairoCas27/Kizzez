@@ -20,6 +20,7 @@ public class DashboardStatsDto {
     private BigDecimal todaySales;
     private BigDecimal weeklySales;
     private BigDecimal monthlySales;
+    private BigDecimal averageDailySales;
     private long totalReservations;
     private long pendingReservations;
     private long totalCategories;

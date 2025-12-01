@@ -33,8 +33,11 @@ public class CouponService {
     }
     
     public List<CouponDto> getValidCoupons() {
-        return couponRepository.findValidCoupons()
-                .stream()
+        LocalDate today = LocalDate.now();
+        List<Coupon> activeCoupons = couponRepository.findByIsActiveTrueAndExpiryGreaterThanEqual(today);
+        
+        return activeCoupons.stream()
+                .filter(coupon -> coupon.getMaxUsage() == null || coupon.getUsageCount() < coupon.getMaxUsage())
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
@@ -63,7 +66,6 @@ public class CouponService {
         Coupon existingCoupon = couponRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cupón no encontrado"));
         
-        // Verificar si el código ya existe en otro cupón
         if (!existingCoupon.getCode().equals(couponDto.getCode()) && 
             couponRepository.existsByCode(couponDto.getCode())) {
             throw new RuntimeException("El código del cupón ya existe");
@@ -92,22 +94,18 @@ public class CouponService {
         
         Coupon coupon = couponOpt.get();
         
-        // Verificar si está activo
         if (!coupon.getIsActive()) {
             return false;
         }
         
-        // Verificar fecha de expiración
         if (coupon.getExpiry().isBefore(LocalDate.now())) {
             return false;
         }
         
-        // Verificar uso máximo
         if (coupon.getMaxUsage() != null && coupon.getUsageCount() >= coupon.getMaxUsage()) {
             return false;
         }
         
-        // Verificar monto mínimo de orden
         if (coupon.getMinOrderAmount() != null && orderAmount != null && 
             orderAmount.compareTo(coupon.getMinOrderAmount()) < 0) {
             return false;

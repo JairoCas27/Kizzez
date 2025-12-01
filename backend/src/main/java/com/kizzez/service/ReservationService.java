@@ -5,10 +5,12 @@ import com.kizzez.entity.Reservation;
 import com.kizzez.exception.ResourceNotFoundException;
 import com.kizzez.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,13 +33,12 @@ public class ReservationService {
     }
     
     public ReservationDto createReservation(ReservationDto reservationDto) {
-        // Check if there are too many reservations for the same time
-        long existingReservations = reservationRepository.findByDateAndTime(
+        List<Reservation> existingReservations = reservationRepository.findByReservationDateAndReservationTime(
             reservationDto.getReservationDate(), 
-            reservationDto.getReservationTime().atDate(reservationDto.getReservationDate())
-        ).size();
+            reservationDto.getReservationTime()
+        );
         
-        if (existingReservations >= 5) { // Limit to 5 reservations per time slot
+        if (existingReservations.size() >= 5) {
             throw new RuntimeException("Too many reservations for this time slot");
         }
         
@@ -105,7 +106,8 @@ public class ReservationService {
     }
     
     public List<ReservationDto> getReservationsByDateRange(LocalDate startDate, LocalDate endDate) {
-        return reservationRepository.findByDateRange(startDate, endDate).stream()
+        return reservationRepository.findByReservationDateBetweenOrderByReservationDateAscReservationTimeAsc(
+            startDate, endDate).stream()
             .map(this::convertToDto)
             .collect(Collectors.toList());
     }
@@ -115,7 +117,16 @@ public class ReservationService {
     }
     
     public Long countPendingReservations() {
-        return reservationRepository.countPendingReservations();
+        return reservationRepository.countByStatusAndReservationDateGreaterThanEqual("PENDING", LocalDate.now());
+    }
+    
+    public Page<ReservationDto> searchByCustomerName(String customerName, Pageable pageable) {
+        return reservationRepository.findByCustomerNameContainingIgnoreCase(customerName, pageable)
+            .map(this::convertToDto);
+    }
+    
+    public List<Reservation> getReservationsByDateAndTime(LocalDate date, LocalTime time) {
+        return reservationRepository.findByReservationDateAndReservationTime(date, time);
     }
     
     private ReservationDto convertToDto(Reservation reservation) {

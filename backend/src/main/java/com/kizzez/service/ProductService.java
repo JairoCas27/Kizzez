@@ -12,7 +12,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -29,7 +31,7 @@ public class ProductService {
     }
     
     public Page<ProductDto> getAllProducts(Pageable pageable) {
-        return productRepository.findAll(pageable)
+        return productRepository.findAllByOrderByCreatedAtDesc(pageable)
             .map(this::convertToDto);
     }
     
@@ -40,7 +42,7 @@ public class ProductService {
     }
     
     public Page<ProductDto> getAvailableProducts(Pageable pageable) {
-        return productRepository.findAllAvailableOrderByCreatedAt(pageable)
+        return productRepository.findByIsAvailableTrueOrderByCreatedAtDesc(pageable)
             .map(this::convertToDto);
     }
     
@@ -107,19 +109,26 @@ public class ProductService {
     }
     
     public List<ProductDto> searchProducts(String search) {
-        return productRepository.searchAvailableProducts(search).stream()
-            .map(this::convertToDto)
-            .collect(Collectors.toList());
+        List<Product> byName = productRepository.findByIsAvailableTrueAndNameContainingIgnoreCase(search);
+        List<Product> byDescription = productRepository.findByIsAvailableTrueAndDescriptionContainingIgnoreCase(search);
+        
+        Set<Product> combined = new HashSet<>();
+        combined.addAll(byName);
+        combined.addAll(byDescription);
+        
+        return combined.stream()
+                .map(this::convertToDto)
+                .collect(Collectors.toList());
     }
     
     public List<ProductDto> getProductsByPriceRange(BigDecimal minPrice, BigDecimal maxPrice) {
-        return productRepository.findByPriceRange(minPrice, maxPrice).stream()
+        return productRepository.findByIsAvailableTrueAndPriceBetween(minPrice, maxPrice).stream()
             .map(this::convertToDto)
             .collect(Collectors.toList());
     }
     
     public long countAvailableProducts() {
-        return productRepository.countAvailableProducts();
+        return productRepository.countByIsAvailableTrue();
     }
     
     public void updateStock(Long productId, int quantity) {

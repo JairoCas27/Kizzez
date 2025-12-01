@@ -4,6 +4,8 @@ import com.kizzez.entity.AuditLog;
 import com.kizzez.entity.User;
 import com.kizzez.repository.AuditLogRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -65,14 +67,19 @@ public class AuditLogService {
     }
     
     public List<AuditLog> getAuditLogsByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
-        return auditLogRepository.findByDateRange(startDate, endDate);
+        return auditLogRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(startDate, endDate);
     }
     
     public List<AuditLog> getAuditLogsByAction(String action) {
-        return auditLogRepository.findByAction(action);
+        return auditLogRepository.findByActionOrderByCreatedAtDesc(action);
     }
     
     public List<AuditLog> getAuditLogsByEntity(String entityType, Long entityId) {
-        return auditLogRepository.findByEntityTypeAndEntityId(entityType, entityId);
+        return auditLogRepository.findByEntityTypeAndEntityIdOrderByCreatedAtDesc(entityType, entityId);
+    }
+    
+    public Page<AuditLog> getRecentLogs(Pageable pageable) {
+        LocalDateTime weekAgo = LocalDateTime.now().minusDays(7);
+        return auditLogRepository.findByCreatedAtAfterOrderByCreatedAtDesc(weekAgo, pageable);
     }
 }

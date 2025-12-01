@@ -17,10 +17,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.ArrayList;
 
 @Service
 @RequiredArgsConstructor
@@ -42,32 +43,25 @@ public class OrderService {
         log.info("💳 Método de pago: {}", orderDto.getPaymentMethod());
         
         try {
-            // Crear la orden
             Order order = new Order();
             order.setCustomerName(orderDto.getCustomerName());
             order.setCustomerDni(orderDto.getCustomerDni());
             order.setCustomerEmail(orderDto.getCustomerEmail());
             order.setCustomerPhone(orderDto.getCustomerPhone());
             order.setPaymentMethod(orderDto.getPaymentMethod());
-            
-            // ✅ IMPORTANTE: Usar el estado que viene del DTO (PENDING para compras online)
             order.setStatus(orderDto.getStatus() != null ? orderDto.getStatus() : "COMPLETED");
             
-            // Asignar usuario si existe
             if (orderDto.getUserId() != null) {
                 User user = userRepository.findById(orderDto.getUserId()).orElse(null);
                 order.setUser(user);
             }
             
-            // Calcular totales y crear items
             BigDecimal subtotal = BigDecimal.ZERO;
             
-            // Validar stock y crear items
             for (OrderItemDto itemDto : orderDto.getOrderItems()) {
                 Product product = productRepository.findById(itemDto.getProductId())
                     .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + itemDto.getProductId()));
                 
-                // Validar stock (pero NO actualizar stock para pedidos PENDING)
                 if (product.getStockQuantity() < itemDto.getQuantity()) {
                     throw new RuntimeException("Stock insuficiente para: " + product.getName() + 
                         ". Stock disponible: " + product.getStockQuantity() + 
@@ -81,26 +75,22 @@ public class OrderService {
                 orderItem.setSubtotal(itemDto.getUnitPrice().multiply(BigDecimal.valueOf(itemDto.getQuantity())));
                 
                 order.addOrderItem(orderItem);
-                
                 subtotal = subtotal.add(orderItem.getSubtotal());
                 
                 log.info("📝 Producto procesado: {} x {} = S/ {}", 
                     product.getName(), itemDto.getQuantity(), orderItem.getSubtotal());
             }
             
-            // Calcular IGV (18%)
             BigDecimal igv = subtotal.multiply(new BigDecimal("0.18"));
             BigDecimal total = subtotal.add(igv);
             
             order.setTotalAmount(total);
             order.setTaxAmount(igv);
             
-            // Guardar la orden
             Order savedOrder = orderRepository.save(order);
             log.info("✅ Orden guardada en BD - ID: {}, Número: {}, Estado: {}", 
                 savedOrder.getId(), savedOrder.getOrderNumber(), savedOrder.getStatus());
             
-            // ✅ CORRECCIÓN: Solo actualizar stock si la orden está COMPLETED
             if ("COMPLETED".equals(savedOrder.getStatus())) {
                 for (OrderItem orderItem : savedOrder.getOrderItems()) {
                     Product product = orderItem.getProduct();
@@ -115,7 +105,6 @@ public class OrderService {
             
             log.info("💰 Total de orden: S/ {}", savedOrder.getTotalAmount());
             
-            // Enviar boleta por correo si hay email (para cualquier estado)
             if (savedOrder.getCustomerEmail() != null && !savedOrder.getCustomerEmail().trim().isEmpty()) {
                 try {
                     byte[] boletaPdf = boletaService.generarBoletaPdf(savedOrder.getId());
@@ -123,7 +112,6 @@ public class OrderService {
                     log.info("📧 Boleta enviada por correo a: {}", savedOrder.getCustomerEmail());
                 } catch (Exception e) {
                     log.error("❌ Error enviando boleta por correo: {}", e.getMessage());
-                    // No lanzar excepción para no revertir la transacción
                 }
             }
             
@@ -174,25 +162,47 @@ public class OrderService {
     }
     
     public List<OrderDto> getOrdersByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
-        return orderRepository.findByDateRange(startDate, endDate).stream()
+        return orderRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(startDate, endDate).stream()
             .map(this::convertToDto)
             .collect(Collectors.toList());
     }
     
     public BigDecimal getTotalSalesByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
-        return orderRepository.getTotalSalesByDateRange(startDate, endDate);
+        List<Order> orders = orderRepository.findByCreatedAtBetweenAndStatus(startDate, endDate, "COMPLETED");
+        return orders.stream()
+            .map(Order::getTotalAmount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
     
     public Long countCompletedOrdersByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
-        return orderRepository.countCompletedOrdersByDateRange(startDate, endDate);
+        return orderRepository.countByCreatedAtBetweenAndStatus(startDate, endDate, "COMPLETED");
     }
     
     public Long countTodayOrders() {
-        return orderRepository.countTodayOrders();
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        LocalDateTime endOfDay = LocalDateTime.now().toLocalDate().atTime(LocalTime.MAX);
+        return orderRepository.countByCreatedAtBetween(startOfDay, endOfDay);
     }
     
     public BigDecimal getTodayTotalSales() {
-        return orderRepository.getTodayTotalSales();
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        LocalDateTime endOfDay = LocalDateTime.now().toLocalDate().atTime(LocalTime.MAX);
+        
+        List<Order> todayOrders = orderRepository.findByCreatedAtBetweenAndStatus(startOfDay, endOfDay, "COMPLETED");
+        return todayOrders.stream()
+            .map(Order::getTotalAmount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+    
+    public Long countOrdersByStatus(String status) {
+        return orderRepository.countByStatus(status);
+    }
+    
+    public BigDecimal getTotalSalesByStatus(String status) {
+        List<Order> orders = orderRepository.findByStatusOrderByCreatedAtDesc(status);
+        return orders.stream()
+            .map(Order::getTotalAmount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
     
     private OrderDto convertToDto(Order order) {
@@ -214,7 +224,6 @@ public class OrderService {
             dto.setUsername(order.getUser().getUsername());
         }
         
-        // Convertir OrderItems a DTOs
         List<OrderItemDto> itemDtos = order.getOrderItems().stream()
             .map(this::convertItemToDto)
             .collect(Collectors.toList());

@@ -1,14 +1,18 @@
 package com.kizzez.service;
 
 import com.kizzez.dto.DashboardStatsDto;
+import com.kizzez.entity.DailyCash;
+import com.kizzez.entity.Order;
 import com.kizzez.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -26,28 +30,25 @@ public class DashboardService {
         
         // User stats
         stats.setTotalUsers(userRepository.count());
-        stats.setActiveUsers(userRepository.countActiveUsers());
+        stats.setActiveUsers(userRepository.countByIsActiveTrue());
         
         // Product stats
         stats.setTotalProducts(productRepository.count());
-        stats.setAvailableProducts(productRepository.countAvailableProducts());
+        stats.setAvailableProducts(productRepository.countByIsAvailableTrue());
         
         // Order stats
         stats.setTotalOrders(orderRepository.count());
-        stats.setTodayOrders(orderRepository.countTodayOrders());
-        stats.setTodaySales(orderRepository.getTodayTotalSales());
+        stats.setTodayOrders(getTodayOrderCount());
+        stats.setTodaySales(getTodayTotalSales());
         
-        // Weekly and monthly sales
-        LocalDateTime weekAgo = LocalDateTime.now().minusDays(7);
-        LocalDateTime monthAgo = LocalDateTime.now().minusDays(30);
-        LocalDateTime now = LocalDateTime.now();
-        
-        stats.setWeeklySales(dailyCashRepository.getWeeklySales());
-        stats.setMonthlySales(dailyCashRepository.getMonthlySales());
+        // Sales stats
+        stats.setWeeklySales(getWeeklySales());
+        stats.setMonthlySales(getMonthlySales());
+        stats.setAverageDailySales(getAverageDailySales());
         
         // Reservation stats
         stats.setTotalReservations(reservationRepository.count());
-        stats.setPendingReservations(reservationRepository.countPendingReservations());
+        stats.setPendingReservations(reservationRepository.countByStatusAndReservationDateGreaterThanEqual("PENDING", LocalDate.now()));
         
         // Category stats
         stats.setTotalCategories(categoryRepository.count());
@@ -58,27 +59,55 @@ public class DashboardService {
     
     public BigDecimal getDailySales(LocalDate date) {
         return dailyCashRepository.findByDate(date)
-            .map(dailyCash -> dailyCash.getTotalSales())
+            .map(DailyCash::getTotalSales)
             .orElse(BigDecimal.ZERO);
     }
     
     public BigDecimal getWeeklySales() {
-        return dailyCashRepository.getWeeklySales();
+        LocalDate weekAgo = LocalDate.now().minusDays(7);
+        return calculateTotalSalesAfter(weekAgo);
     }
     
     public BigDecimal getMonthlySales() {
-        return dailyCashRepository.getMonthlySales();
+        LocalDate monthAgo = LocalDate.now().minusDays(30);
+        return calculateTotalSalesAfter(monthAgo);
     }
     
     public BigDecimal getAverageDailySales() {
-        return dailyCashRepository.getAverageDailySales();
+        LocalDate monthAgo = LocalDate.now().minusDays(30);
+        List<DailyCash> dailyCashes = dailyCashRepository.findByDateBetween(monthAgo, LocalDate.now());
+        
+        if (dailyCashes.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+        
+        BigDecimal total = dailyCashes.stream()
+            .map(DailyCash::getTotalSales)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        
+        return total.divide(BigDecimal.valueOf(dailyCashes.size()), 2, RoundingMode.HALF_UP);
     }
     
-    public long getTodayOrderCount() {
-        return orderRepository.countTodayOrders();
+    public Long getTodayOrderCount() {
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        LocalDateTime endOfDay = LocalDateTime.now().toLocalDate().atTime(LocalTime.MAX);
+        return orderRepository.countByCreatedAtBetween(startOfDay, endOfDay);
     }
     
     public BigDecimal getTodayTotalSales() {
-        return orderRepository.getTodayTotalSales();
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        LocalDateTime endOfDay = LocalDateTime.now().toLocalDate().atTime(LocalTime.MAX);
+        
+        List<Order> todayOrders = orderRepository.findByCreatedAtBetweenAndStatus(startOfDay, endOfDay, "COMPLETED");
+        return todayOrders.stream()
+            .map(Order::getTotalAmount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+    
+    private BigDecimal calculateTotalSalesAfter(LocalDate startDate) {
+        List<DailyCash> dailyCashes = dailyCashRepository.findByDateBetween(startDate, LocalDate.now());
+        return dailyCashes.stream()
+            .map(DailyCash::getTotalSales)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

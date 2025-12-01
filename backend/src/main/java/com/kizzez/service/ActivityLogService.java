@@ -56,6 +56,10 @@ public class ActivityLogService {
         return activityLogRepository.count();
     }
     
+    public Long countByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
+        return activityLogRepository.countByCreatedAtBetween(startDate, endDate);
+    }
+    
     private ActivityLogDto convertToDto(ActivityLog activityLog) {
         ActivityLogDto dto = new ActivityLogDto();
         dto.setId(activityLog.getId());

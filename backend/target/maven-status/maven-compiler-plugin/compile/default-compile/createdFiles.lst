@@ -25,6 +25,7 @@ com\kizzez\service\EmailServiceImpl.class
 com\kizzez\dto\OrderDto.class
 com\kizzez\controller\OrderController.class
 com\kizzez\security\JwtAuthenticationEntryPoint.class
+com\kizzez\service\DailyCashService.class
 com\kizzez\service\ReservationService.class
 com\kizzez\controller\CouponController.class
 com\kizzez\repository\ActivityLogRepository.class
@@ -66,6 +67,7 @@ com\kizzez\entity\AuditLog.class
 com\kizzez\KizzezBackendApplication.class
 com\kizzez\security\CustomUserDetailsService.class
 com\kizzez\repository\OrderItemRepository.class
+com\kizzez\service\OrderItemService.class
 com\kizzez\dto\CategoryDto.class
 com\kizzez\repository\PasswordResetTokenRepository.class
 com\kizzez\entity\ActivityLog.class
