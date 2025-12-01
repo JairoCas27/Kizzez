@@ -71,6 +71,41 @@ document.addEventListener('DOMContentLoaded', function () {
             initTooltips();
         });
 
+        // === AGREGAR ESTO: Click en el logo para abrir/cerrar sidebar ===
+        const logoElement = document.querySelector('.sidebar-top .d-flex.align-items-center.gap-2');
+        if (logoElement) {
+            logoElement.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Agregar animación visual al logo
+                this.classList.add('logo-click-animation');
+                setTimeout(() => {
+                    this.classList.remove('logo-click-animation');
+                }, 300);
+                
+                // Toggle del sidebar similar al botón
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    // Expandir
+                    sidebar.classList.remove('collapsed');
+                    bodyEl.classList.remove('sidebar-collapsed');
+                    toggleBtn.setAttribute('aria-expanded', 'true');
+                    localStorage.setItem(STORAGE_KEY, 'false');
+                } else {
+                    // Colapsar
+                    sidebar.classList.add('collapsed');
+                    bodyEl.classList.add('sidebar-collapsed');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                    localStorage.setItem(STORAGE_KEY, 'true');
+                }
+                
+                // Actualizar tooltips
+                initTooltips();
+            });
+        }
+
         // Cerrar sidebar en móviles al hacer clic fuera
         document.addEventListener('click', function (e) {
             if (window.innerWidth <= 991 && 

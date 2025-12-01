@@ -1022,3 +1022,173 @@ body.sidebar-collapsed header.admin-header {
         width: 280px;
     }
 }
+
+/* ========== CORRECCIONES FINALES SIDEBAR ========== */
+
+/* Asegurar transiciones suaves */
+.admin-sidebar-fixed {
+    transition: transform 0.3s ease, width 0.3s ease !important;
+}
+
+/* Mobile: sidebar overlay */
+@media (max-width: 991px) {
+    .admin-sidebar-fixed {
+        width: 280px !important;
+        transform: translateX(-100%);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        z-index: 1050;
+    }
+    
+    .admin-sidebar-fixed.open {
+        transform: translateX(0);
+    }
+    
+    /* Overlay de fondo cuando sidebar está abierto */
+    body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1049;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    body.sidebar-open::after {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Header fijo en mobile */
+    header.admin-header {
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 1060;
+    }
+}
+
+/* Desktop: corregir transición */
+@media (min-width: 992px) {
+    body.sidebar-collapsed .admin-sidebar-fixed {
+        width: 80px;
+    }
+    
+    body.sidebar-collapsed .admin-sidebar-fixed .sidebar-brand-text,
+    body.sidebar-collapsed .admin-sidebar-fixed .sidebar-item .label {
+        opacity: 0;
+        visibility: hidden;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+        position: absolute;
+    }
+    
+    /* Mejorar tooltips en desktop colapsado */
+    .admin-sidebar-fixed.collapsed .sidebar-item:hover::after {
+        content: attr(data-original-title);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--color-dark);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        white-space: nowrap;
+        z-index: 1070;
+        margin-left: 10px;
+        font-size: 0.875rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* Mejorar accesibilidad del toggle button */
+#sidebarToggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+#sidebarToggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+#sidebarToggle:active {
+    transform: scale(0.95);
+}
+
+/* ========== TOOLTIPS CSS PARA SIDEBAR COLAPSADO ========== */
+@media (min-width: 992px) {
+    .admin-sidebar-fixed.collapsed .sidebar-item:hover::after {
+        content: attr(title);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--color-dark);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        white-space: nowrap;
+        z-index: 1070;
+        margin-left: 10px;
+        font-size: 0.875rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        pointer-events: none;
+    }
+}
+
+/* Logo clickable opcional */
+#sidebarLogo {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+#sidebarLogo:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+/* --- Logo Clickable --- */
+.sidebar-top .d-flex.align-items-center.gap-2 {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 10px;
+    padding: 0.25rem;
+    margin: -0.25rem;
+}
+
+.sidebar-top .d-flex.align-items-center.gap-2:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.sidebar-top .d-flex.align-items-center.gap-2:active {
+    transform: scale(0.98);
+}
+
+/* Animación sutil para el logo cuando se togglea el sidebar */
+.logo-click-animation {
+    animation: logoPulse 0.3s ease;
+}
+
+@keyframes logoPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

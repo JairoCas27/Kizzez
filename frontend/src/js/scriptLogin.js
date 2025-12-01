@@ -45,34 +45,12 @@ function showToast(message, type = 'success') {
     const bsToast = new bootstrap.Toast(toast);
     bsToast.show();
     
-    // En la función handleLogin, reemplaza la parte de redirección:
+    // Limpiar toast después de 5 segundos
     setTimeout(() => {
-        const user = JSON.parse(localStorage.getItem('user') || '{}');
-        
-        // Si el usuario quiere una página específica (por ejemplo, desde un enlace)
-        const urlParams = new URLSearchParams(window.location.search);
-        const redirectTo = urlParams.get('redirect');
-        
-        if (redirectTo) {
-            window.location.href = redirectTo;
-            return;
+        if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
         }
-        
-        // Redirección normal basada en rol
-        switch(user.role) {
-            case 'ADMIN':
-                window.location.href = 'admin.html';
-                break;
-            case 'CAJERO':
-                window.location.href = 'Cajero.html';
-                break;
-            case 'CONTADOR':
-                window.location.href = 'contador.html';
-                break;
-            default:
-                window.location.href = 'index.html';
-        }
-    }, 1000);
+    }, 5000);
 }
 
 function handleNativeValidation(form) {
@@ -85,7 +63,7 @@ function handleNativeValidation(form) {
     return true;
 }
 
-// Login - VERSIÓN CORREGIDA
+// Login - VERSIÓN MEJORADA CON MENSAJES ESPECÍFICOS
 function handleLogin() {
     const loginForm = document.getElementById('loginForm');
     if (!loginForm) return;
@@ -95,13 +73,13 @@ function handleLogin() {
         
         if (!handleNativeValidation(loginForm)) return;
 
-        const username = document.getElementById('loginEmail').value;
+        const usernameOrEmail = document.getElementById('loginEmail').value;
         const password = document.getElementById('loginPassword').value;
         const submitBtn = this.querySelector('button[type="submit"]');
         const originalText = mostrarLoading(submitBtn);
         
         try {
-            console.log('Enviando login...', { username, password });
+            console.log('Enviando login...', { usernameOrEmail });
             
             const response = await fetch(`${API_BASE_URL}/auth/login`, {
                 method: 'POST',
@@ -109,19 +87,12 @@ function handleLogin() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ 
-                    username: username, 
+                    username: usernameOrEmail, 
                     password: password 
                 })
             });
 
             console.log('Respuesta recibida:', response.status, response.statusText);
-
-            if (!response.ok) {
-                if (response.status === 401) {
-                    throw new Error('Credenciales incorrectas. Verifica tu usuario y contraseña.');
-                }
-                throw new Error(`Error del servidor: ${response.status}`);
-            }
 
             let data;
             try {
@@ -129,7 +100,31 @@ function handleLogin() {
                 console.log('Datos recibidos:', data);
             } catch (jsonError) {
                 console.error('Error parseando JSON:', jsonError);
-                throw new Error('Respuesta inválida del servidor');
+                // Si no se puede parsear JSON, es un error grave
+                throw new Error('Error del servidor. Intenta nuevamente más tarde.');
+            }
+
+            if (!response.ok) {
+                // Usar el mensaje del backend si existe, de lo contrario, uno genérico
+                let errorMessage = data?.message || data?.error || 'Error en el servidor';
+                
+                // Mapear mensajes específicos del backend
+                if (errorMessage.toLowerCase().includes('usuario') || 
+                    errorMessage.toLowerCase().includes('user') ||
+                    errorMessage.toLowerCase().includes('not found')) {
+                    errorMessage = 'Usuario incorrecto o no existe';
+                } else if (errorMessage.toLowerCase().includes('contraseña') || 
+                           errorMessage.toLowerCase().includes('password') ||
+                           errorMessage.toLowerCase().includes('credentials') ||
+                           errorMessage.toLowerCase().includes('incorrect')) {
+                    errorMessage = 'Contraseña incorrecta';
+                } else if (response.status === 401) {
+                    errorMessage = 'Credenciales incorrectas';
+                } else if (response.status === 404) {
+                    errorMessage = 'Usuario no encontrado';
+                }
+                
+                throw new Error(errorMessage);
             }
             
             if (!data.token) {
@@ -168,6 +163,14 @@ function handleLogin() {
             // Redirigir después de un breve delay
             setTimeout(() => {
                 const user = JSON.parse(localStorage.getItem('user') || '{}');
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirectTo = urlParams.get('redirect');
+                
+                if (redirectTo) {
+                    window.location.href = redirectTo;
+                    return;
+                }
+                
                 switch(user.role) {
                     case 'ADMIN':
                         window.location.href = 'admin.html';
@@ -185,7 +188,23 @@ function handleLogin() {
             
         } catch (error) {
             console.error('Error completo:', error);
-            showToast(error.message || 'Error al iniciar sesión', 'danger');
+            
+            // Mostrar mensaje específico
+            if (error.message.includes('Usuario incorrecto') || error.message.includes('Usuario no encontrado')) {
+                // Limpiar ambos campos para usuario incorrecto
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                showToast('Usuario incorrecto o no existe', 'danger');
+                document.getElementById('loginEmail').focus();
+            } else if (error.message.includes('Contraseña incorrecta') || error.message.includes('Credenciales incorrectas')) {
+                // Limpiar solo la contraseña
+                document.getElementById('loginPassword').value = '';
+                showToast('Contraseña incorrecta', 'danger');
+                document.getElementById('loginPassword').focus();
+            } else {
+                // Error genérico
+                showToast(error.message || 'Error al iniciar sesión', 'danger');
+            }
         } finally {
             ocultarLoading(submitBtn, originalText);
         }
@@ -228,16 +247,17 @@ function handleRegister() {
 
             console.log('Respuesta registro:', response.status);
 
-            if (!response.ok) {
-                throw new Error(`Error en el registro: ${response.status}`);
-            }
-
             let data;
             try {
                 data = await response.json();
                 console.log('Datos registro:', data);
             } catch (jsonError) {
                 throw new Error('Respuesta inválida del servidor');
+            }
+
+            if (!response.ok) {
+                let errorMessage = data?.message || data?.error || `Error en el registro: ${response.status}`;
+                throw new Error(errorMessage);
             }
 
             if (!data.token) {
@@ -268,11 +288,13 @@ function handleRegister() {
                 }));
             }
 
-            showToast('Registro exitoso', 'success');
+            // Mostrar mensaje especial de registro exitoso
+            showToast('¡Registro exitoso! Se ha enviado un email de bienvenida a tu correo.', 'success');
             
+            // Redirigir después de un breve delay para que el usuario vea el mensaje
             setTimeout(() => {
                 window.location.href = 'index.html';
-            }, 2000);
+            }, 3000);
             
         } catch (error) {
             console.error('Error registro:', error);
