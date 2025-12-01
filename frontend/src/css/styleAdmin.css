@@ -1,0 +1,1024 @@
+/* --- Variables de color reutilizables --- */
+:root {
+    --color-dark: #3c2a21;
+    --color-medium: #31241d;
+    --color-light: #f1f5f9;
+    --color-accent: #3b82f6;
+    --color-gold: #f59e0b;
+    --color-gold-light: #fbbf24;
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #06b6d4;
+}
+
+/* --- Reset y base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #334155;
+    line-height: 1.2;
+    overflow-x: hidden;
+}
+
+/* --- Layout Principal --- */
+
+/* Header fijo */
+header.admin-header {
+    background: linear-gradient(90deg, var(--color-medium), var(--color-dark));
+    padding: 0;
+    color: #fff;
+    border-bottom: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 200px; /* Mismo ancho que sidebar expandido */
+    right: 0;
+    z-index: 1030;
+    transition: left 0.22s ease;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+header.admin-header .container {
+    width: 100%;
+    padding: 0 2rem;
+}
+
+/* Header cuando sidebar está colapsado */
+body.sidebar-collapsed header.admin-header {
+    left: 80px; /* Mismo ancho que sidebar colapsado */
+}
+
+/* Sidebar fijo */
+.admin-sidebar-fixed {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 200px; /* ancho expandido */
+    background: linear-gradient(180deg, var(--color-medium) 0%, var(--color-dark) 100%);
+    color: #fff;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 1040;
+    transition: width .22s ease;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+}
+
+/* Sidebar colapsado */
+.admin-sidebar-fixed.collapsed {
+    width: 80px; /* ancho colapsado */
+}
+
+/* Main content - Ocupa toda la pantalla disponible */
+main.container {
+    margin-left: 200px; /* Mismo ancho que sidebar expandido */
+    margin-top: 80px; /* Altura del header */
+    padding: 1.5rem;
+    min-height: calc(100vh - 80px);
+    transition: margin-left 0.22s ease, width 0.22s ease;
+    width: calc(100% - 200px);
+    position: relative;
+}
+
+/* Main cuando sidebar está colapsado */
+body.sidebar-collapsed main.container {
+    margin-left: 80px; /* Mismo ancho que sidebar colapsado */
+    width: calc(100% - 80px);
+}
+
+/* --- Componentes del Sidebar --- */
+
+/* Top del sidebar */
+.admin-sidebar-fixed .sidebar-top {
+    gap: .5rem;
+    padding: 0 1rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-sidebar-fixed .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+.admin-sidebar-fixed .sidebar-brand-text {
+    color: var(--color-gold);
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.22s ease;
+}
+
+.admin-sidebar-fixed.collapsed .sidebar-brand-text {
+    opacity: 0;
+    width: 0;
+}
+
+/* Botón toggle del sidebar */
+.admin-sidebar-fixed .btn-icon {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-fixed .btn-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-fixed .btn-icon:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+/* Navegación del sidebar */
+.admin-sidebar-fixed .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    padding-bottom: 2rem;
+    overflow: auto;
+    flex: 1 1 auto;
+}
+
+/* Items del sidebar */
+.admin-sidebar-fixed .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    white-space: nowrap;
+    position: relative;
+}
+
+.admin-sidebar-fixed .sidebar-item i {
+    font-size: 1.2rem;
+    min-width: 24px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-fixed .sidebar-item .label {
+    white-space: nowrap;
+    transition: opacity .18s ease, transform .18s ease;
+    opacity: 1;
+    flex: 1;
+}
+
+/* Ocultar labels cuando sidebar está colapsado */
+.admin-sidebar-fixed.collapsed .sidebar-item .label {
+    opacity: 0;
+    transform: translateX(-10px);
+    width: 0;
+    position: absolute;
+}
+
+/* Estados hover y active del sidebar */
+.admin-sidebar-fixed .sidebar-item:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--color-gold-light);
+    transform: translateX(4px);
+}
+
+.admin-sidebar-fixed .sidebar-item:hover i {
+    transform: scale(1.1);
+}
+
+.admin-sidebar-fixed .sidebar-item.active {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.05) 100%);
+    color: var(--color-gold);
+    box-shadow: inset 4px 0 0 var(--color-gold);
+}
+
+/* --- Contenido Principal --- */
+
+/* Tarjeta de contenido principal */
+.admin-content {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    margin-bottom: 0;
+    margin-top: 50px;
+    transition: all 0.3s ease;
+    min-height: calc(100vh - 180px);
+    width: 100%;
+    position: relative;
+}
+
+.admin-content:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Tipografía y Colores --- */
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.bg-gold {
+    background-color: var(--color-gold);
+    color: #000;
+}
+
+.small-muted {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.875rem;
+}
+
+/* --- Botones --- */
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(245, 158, 11, 0.4);
+}
+
+.btn-outline-light {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.2s ease;
+    color: #fff;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* --- Tarjetas de Estadísticas --- */
+
+.admin-stats-card {
+    background: #fffdd051;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--color-gold);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.admin-stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.admin-stats-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 0.5rem 0;
+}
+
+/* --- Tablas --- */
+
+.admin-table th {
+    background: linear-gradient(90deg, var(--color-medium), var(--color-dark));
+    color: var(--color-gold);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-weight: 600;
+    padding: 1rem 0.75rem;
+    border: none;
+}
+
+.admin-table td {
+    padding: 0.75rem;
+    border-color: rgba(0, 0, 0, 0.05);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(245, 158, 11, 0.05);
+    transform: translateX(2px);
+}
+
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Badges y Estados --- */
+
+.badge {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75em;
+}
+
+.badge-stock-low {
+    background: #ffedd5;
+    color: #9a3412;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+/* Estados de pedidos */
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-preparing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-on_way {
+    background: #f0f9ff;
+    color: #0c4a6e;
+}
+
+.status-completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* --- Imágenes --- */
+
+.product-image-preview {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.product-image-preview:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-gold);
+}
+
+/* --- Actividad y Notificaciones --- */
+
+.activity-item {
+    font-size: 0.95rem;
+    color: #333;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--color-gold);
+    background: rgba(245, 158, 11, 0.05);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.activity-item:hover {
+    background: rgba(245, 158, 11, 0.1);
+    transform: translateX(4px);
+}
+
+.toast-container {
+    position: fixed;
+    top: 6rem;
+    right: 2rem;
+    z-index: 1200;
+}
+
+/* --- Formularios --- */
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    border-color: var(--color-gold);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+/* --- Modales --- */
+
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.5rem;
+}
+
+/* --- Tarjetas Adicionales --- */
+
+.card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- Gráficos --- */
+
+#salesChartWrapper {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.chart-fallback {
+    border: 2px dashed rgba(0, 0, 0, 0.06);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* --- Botones de Acción --- */
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-buttons .btn {
+    padding: 0.25rem 0.5rem;
+}
+
+/* --- Progress Bars --- */
+
+.progress {
+    border-radius: 10px;
+    background-color: #f1f5f9;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* --- Animaciones --- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: inset 0 0 0 2px rgba(255, 80, 0, 0.1);
+    }
+    50% {
+        box-shadow: inset 0 0 0 2px rgba(255, 80, 0, 0.3);
+    }
+    100% {
+        box-shadow: inset 0 0 0 2px rgba(255, 80, 0, 0.1);
+    }
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.low-stock {
+    box-shadow: inset 0 0 0 2px rgba(255, 80, 0, 0.1);
+    animation: pulse 2s infinite;
+}
+
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+/* --- Scrollbars --- */
+
+.admin-sidebar-fixed .sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-sidebar-fixed .sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.admin-sidebar-fixed .sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Utilidades --- */
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* --- Responsive Design --- */
+
+/* Tablets */
+@media (max-width: 1200px) {
+    .admin-content {
+        padding: 1.5rem;
+    }
+    
+    main.container {
+        padding: 1rem;
+    }
+    
+    .admin-stats-number {
+        font-size: 1.75rem;
+    }
+}
+
+/* Móviles grandes */
+@media (max-width: 991px) {
+    .admin-sidebar-fixed {
+        transform: translateX(-100%);
+        width: 280px;
+        border-radius: 0;
+    }
+    
+    .admin-sidebar-fixed.open {
+        transform: translateX(0);
+    }
+    
+    /* Header y main ocupan toda la pantalla en móviles */
+    header.admin-header {
+        left: 0;
+        right: 0;
+    }
+    
+    main.container {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+    
+    body.sidebar-collapsed header.admin-header,
+    body.sidebar-collapsed main.container {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .admin-content {
+        padding: 1rem;
+        min-height: calc(100vh - 140px);
+    }
+    
+    .toast-container {
+        right: 1rem;
+        top: 5rem;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 768px) {
+    main.container {
+        padding: 0.5rem;
+    }
+    
+    .admin-content {
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+    }
+    
+    .admin-stats-card {
+        padding: 1rem;
+    }
+    
+    .admin-stats-number {
+        font-size: 1.5rem;
+    }
+    
+    header.admin-header .container {
+        padding: 0 1rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .action-buttons .btn {
+        padding: 0.2rem 0.4rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 576px) {
+    main.container {
+        padding: 0.25rem;
+    }
+    
+    .admin-content {
+        padding: 0.75rem;
+        border-radius: 8px;
+    }
+    
+    .admin-stats-card {
+        padding: 0.75rem;
+    }
+    
+    .admin-stats-number {
+        font-size: 1.25rem;
+    }
+    
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+/* --- Estados Especiales --- */
+
+/* Para cuando necesitamos ocultar secciones */
+.section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Estados de botones transparentes */
+.btn-transparent {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.25rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.btn-transparent:hover,
+.btn-transparent.active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Clases para ancho mínimo en estados */
+.order-status {
+    min-width: 120px;
+}
+
+/* --- Componentes Específicos --- */
+
+/* Historial de compras */
+.purchase-history-item {
+    border-left: 3px solid var(--color-gold);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.purchase-history-item:hover {
+    background-color: rgba(245, 158, 11, 0.05);
+    transform: translateX(4px);
+}
+
+/* Tablas de recibos */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.receipt-table th, .receipt-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.receipt-table th {
+    background-color: #f8f9fa;
+    text-align: left;
+}
+
+.receipt-table .total-row {
+    font-weight: bold;
+    background-color: #fff9e6;
+}
+
+/* --- Ajustes Finales --- */
+
+/* Asegurar que el contenido siempre ocupe el espacio disponible */
+html, body {
+    height: 100%;
+}
+
+/* Garantizar que los contenedores se ajusten correctamente */
+.container {
+    max-width: none;
+}
+
+/* Ajustes para elementos dentro del header del admin */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-brand i {
+    font-size: 1.5rem;
+}
+
+.sidebar-brand-text div {
+    line-height: 1.2;
+}
+
+/* Mejoras para el gráfico en diferentes tamaños */
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Estados de carga mejorados */
+.loading-state {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading-state::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+}
+
+/* Estados de deshabilitado mejorados */
+.disabled-state {
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* --- Logo Clickable --- */
+.sidebar-top .d-flex.align-items-center.gap-2 {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 10px;
+    padding: 0.25rem;
+    margin: -0.25rem;
+}
+
+.sidebar-top .d-flex.align-items-center.gap-2:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.sidebar-top .d-flex.align-items-center.gap-2:active {
+    transform: scale(0.98);
+}
+
+/* Indicador visual de que el logo es clickeable */
+.sidebar-top .rounded-circle {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.sidebar-top:hover .rounded-circle {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* Animación sutil para el logo cuando se togglea el sidebar */
+.logo-click-animation {
+    animation: logoPulse 0.3s ease;
+}
+
+@keyframes logoPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive para el logo clickable */
+@media (max-width: 991px) {
+    .sidebar-top .d-flex.align-items-center.gap-2 {
+        cursor: default; /* En móviles el toggle se hace con el botón hamburguesa */
+    }
+    
+    .sidebar-top .d-flex.align-items-center.gap-2:hover {
+        background: transparent;
+        transform: none;
+    }
+}
+
+/* Estilos adicionales para usuarios */
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-gold);
+    background-color: #f8f9fa;
+}
+
+.user-avatar[src=""],
+.user-avatar:not([src]) {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3Ccircle cx='12' cy='7' r='4'%3E%3C/circle%3E%3C/svg%3E");
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+}
+
+.action-buttons .btn {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+}
+
+/* Estados de pedidos */
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-confirmed { background: #dbeafe; color: #1e40af; }
+.status-preparing { background: #f0f9ff; color: #0c4a6e; }
+.status-ready { background: #f0fdf4; color: #166534; }
+.status-delivered { background: #ecfdf5; color: #065f46; }
+.status-completed { background: #d1fae5; color: #065f46; }
+.status-cancelled { background: #fef2f2; color: #991b1b; }
+
+/* ========== CORRECCIONES SIDEBAR ========== */
+body.sidebar-collapsed .admin-sidebar-fixed {
+    width: 80px;
+}
+
+body.sidebar-collapsed .admin-sidebar-fixed .sidebar-brand-text {
+    opacity: 0;
+    width: 0;
+    display: none;
+}
+
+body.sidebar-collapsed .admin-sidebar-fixed .sidebar-item .label {
+    opacity: 0;
+    transform: translateX(-10px);
+    width: 0;
+    position: absolute;
+}
+
+body.sidebar-collapsed main.container {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+}
+
+body.sidebar-collapsed header.admin-header {
+    left: 80px;
+}
+
+/* Mejoras visuales para el toggle */
+#sidebarToggle {
+    transition: all 0.3s ease;
+}
+
+#sidebarToggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+/* Asegurar que el sidebar se vea bien en todos los dispositivos */
+@media (max-width: 991px) {
+    .admin-sidebar-fixed {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .admin-sidebar-fixed.open {
+        transform: translateX(0);
+    }
+    
+    body.sidebar-collapsed .admin-sidebar-fixed {
+        transform: translateX(-100%);
+    }
+    
+    body.sidebar-collapsed .admin-sidebar-fixed.open {
+        transform: translateX(0);
+        width: 280px;
+    }
+}

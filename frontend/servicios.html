@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizzez | Servicios</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleInicio.css">
+    <link rel="stylesheet" href="src/css/styleUsuario.css">
+</head>
+<body class="bg-custom-dark">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- BARRA SUPERIOR: horario y teléfono -->
+    <div class="bg-dark border-bottom border-accent py-2">
+        <div class="container d-flex justify-content-between small text-white-50">
+            <div><i class="bi bi-clock me-1"></i> Lun - Dom: 07:00 - 21:00</div>
+            <div><i class="bi bi-telephone me-1"></i> +51 954 651 321 • Envíos en <strong class="text-gold">24h</strong></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky-top w-100">
+        <nav class="navbar navbar-expand-md navbar-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Inicio Kizzez">
+                    <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="64" height="64" loading="lazy">
+                    <span class="fw-bold">KIZZEZ</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav text-uppercase fw-semibold">
+                        <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="carta.html">Carta</a></li>
+                        <li class="nav-item px-2"><a class="nav-link active" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <!-- Dropdown usuario -->
+                    <div class="dropdown">
+                        <a class="text-white text-decoration-none d-flex align-items-center dropdown-toggle" href="#" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="button">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="login.html" data-action="login">Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="registrarse.html" data-action="register">Registrarse</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Carrito -->
+                    <a href="#" class="text-white text-decoration-none position-relative" 
+                    data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Carrito">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold text-dark" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container my-5">
+        <!-- Título de la página -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-gold mb-3">Nuestros Servicios</h1>
+                <p class="lead text-white-70">Ofrecemos una variedad de servicios para hacer tu experiencia inolvidable</p>
+            </div>
+        </div>
+
+        <!-- Servicios -->
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-cup-hot text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Café de Especialidad</h4>
+                        <p class="text-white-70">Cafés de origen único, tostados artesanalmente para resaltar sus notas características.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Cafés de origen único</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Tostados artesanales</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Preparación especializada</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Degustaciones guiadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-birthday-cake text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Repostería Artesanal</h4>
+                        <p class="text-white-70">Postres y pasteles hechos con ingredientes frescos y técnicas tradicionales.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Postres del día</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Pasteles personalizados</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Pan artesanal</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i> Opciones sin gluten</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-truck text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Delivery 24/7</h4>
+                        <p class="text-white-70">Llevamos nuestros productos frescos a tu puerta en cualquier momento.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Entrega en 30-45 minutos</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Cobertura en toda Lima</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Embalaje especial</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Seguimiento en tiempo real</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-calendar-event text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Eventos Especiales</h4>
+                        <p class="text-white-70">Espacios y servicios para celebraciones, reuniones y eventos corporativos.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Catering especializado</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Decoración personalizada</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Servicio de barista</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Menús personalizados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-gift text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Gift Cards</h4>
+                        <p class="text-white-70">La mejor opción para regalar experiencias únicas a tus seres queridos.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Diferentes valores</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Diseños personalizados</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Validez de 1 año</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Canjeable en todos nuestros productos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100 bg-dark text-white">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-shop text-gold fs-1 mb-3"></i>
+                        <h4 class="text-gold mb-3">Franquicias</h4>
+                        <p class="text-white-70">Oportunidades de negocio para expandir la experiencia Kizzez.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Modelo probado</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Capacitación completa</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Soporte continuo</li>
+                            <li class="mb-2"><i class="bi bi-check text-gold me-2"></i>Marketing integrado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <div class="card bg-gold text-dark p-4">
+                    <h3 class="mb-3">¿Interesado en nuestros servicios?</h3>
+                    <p class="mb-4">Contáctanos para obtener más información y cotizaciones personalizadas.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="contacto.html" class="btn btn-dark">
+                            <i class="bi bi-telephone me-2"></i>Contáctanos
+                        </a>
+                        <a href="carta.html" class="btn btn-outline-dark">
+                            <i class="bi bi-calendar-check me-2"></i>Haz un Pedido Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">KIZZEZ</h5>
+                    <p>Café de especialidad, repostería artesanal y un ambiente cálido para tus mejores momentos.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Contacto</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>Av. Principal 123, Los Olivos - Lima</p>
+                    <p><i class="bi bi-telephone me-2"></i>+51 954 651 321</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@kizzez.com</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Horario</h5>
+                    <p>Lunes - Domingo</p>
+                    <p>7:00 AM - 9:00 PM</p>
+                    <p class="text-gold">Delivery 24/7</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Kizzez Café. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-accent">
+                <div class="modal-header border-accent">
+                    <h5 class="modal-title text-gold" id="cartModalLabel">
+                        <i class="bi bi-cart3 me-2"></i>Tu Carrito de Compras
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartModalContent">
+                        <!-- Contenido dinámico del carrito -->
+                        <div class="text-center text-white-50 py-4">
+                            <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                            <p class="mb-0">Tu carrito está vacío</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-accent">
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-white">Subtotal:</span>
+                            <span class="text-gold fw-bold fs-5" id="cartModalSubtotal">S/ 0.00</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="carrito.html" class="btn btn-warning btn-lg">
+                                <i class="bi bi-bag-check me-2"></i>Ver Carrito Completo
+                            </a>
+                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Seguir Comprando</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/cartManager.js"></script>
+    <script src="src/js/userManager.js"></script>
+
+    <script>
+        // Initialize cart count
+        function updateCartCount() {
+            cartManager.updateCartUI();
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+            localStorage.removeItem('cart');
+            localStorage.removeItem('cartCount');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

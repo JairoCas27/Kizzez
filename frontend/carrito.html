@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizzez | Carrito</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleInicio.css">
+    <link rel="stylesheet" href="src/css/styleCarrito.css">
+    <link rel="stylesheet" href="src/css/styleUsuario.css">
+
+</head>
+<body class="bg-custom-dark">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- BARRA SUPERIOR: horario y teléfono -->
+    <div class="bg-dark border-bottom border-accent py-2">
+        <div class="container d-flex justify-content-between small text-white-50">
+            <div><i class="bi bi-clock me-1"></i> Lun - Dom: 07:00 - 21:00</div>
+            <div><i class="bi bi-telephone me-1"></i> +51 954 651 321 • Envíos en <strong class="text-gold">24h</strong></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky-top w-100">
+        <nav class="navbar navbar-expand-md navbar-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Inicio Kizzez">
+                    <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="64" height="64" loading="lazy">
+                    <span class="fw-bold">KIZZEZ</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav text-uppercase fw-semibold">
+                        <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="carta.html">Carta</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <!-- Dropdown usuario -->
+                    <div class="dropdown">
+                        <a class="text-white text-decoration-none d-flex align-items-center dropdown-toggle" href="#" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="button">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="login.html" data-action="login">Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="registrarse.html" data-action="register">Registrarse</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Carrito -->
+                    <a href="#" class="text-white text-decoration-none position-relative" 
+                    data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Carrito">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold text-dark" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container my-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-gold">Inicio</a></li>
+                        <li class="breadcrumb-item active text-white">Carrito</li>
+                    </ol>
+                </nav>
+                <h1 class="display-5 text-gold mb-3">Tu Carrito de Compras</h1>
+                <p class="text-white-70">Revisa y modifica los productos en tu carrito</p>
+            </div>
+        </div>
+
+        <!-- Pestañas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <ul class="nav nav-pills nav-fill mb-4" id="carritoPills" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="carrito-tab" data-bs-toggle="pill" data-bs-target="#carrito" type="button" role="tab" aria-controls="carrito" aria-selected="true">
+                            <i class="bi bi-cart3 me-2"></i>Carrito Actual
+                            <span class="badge bg-gold text-dark ms-2" id="cartPillCount">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pedidos-tab" data-bs-toggle="pill" data-bs-target="#pedidos" type="button" role="tab" aria-controls="pedidos" aria-selected="false">
+                            <i class="bi bi-bag-check me-2"></i>Mis Pedidos
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="carritoPillsContent">
+            <!-- Pestaña Carrito Actual -->
+            <div class="tab-pane fade show active" id="carrito" role="tabpanel" aria-labelledby="carrito-tab">
+                <div class="row">
+                    <!-- Lista de productos -->
+                    <div class="col-lg-8 mb-4">
+                        <div class="card bg-medium border-accent shadow-gold">
+                            <div class="card-header bg-dark border-accent">
+                                <h5 class="mb-0 text-gold">
+                                    <i class="bi bi-cart3 me-2"></i>Productos seleccionados
+                                </h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div id="cartItemsList" class="p-3">
+                                    <!-- Los productos del carrito se cargarán aquí -->
+                                    <div class="text-center text-white-50 py-5">
+                                        <i class="bi bi-cart-x fs-1 d-block mb-3"></i>
+                                        <h5 class="mb-2">Tu carrito está vacío</h5>
+                                        <p class="mb-3">Agrega algunos productos deliciosos de nuestra carta</p>
+                                        <a href="carta.html" class="btn btn-warning">Ver Carta</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumen del pedido -->
+                    <div class="col-lg-4">
+                        <div class="card bg-medium border-accent shadow-gold sticky-top" style="top: 100px;">
+                            <div class="card-header bg-dark border-accent">
+                                <h5 class="mb-0 text-gold">
+                                    <i class="bi bi-receipt me-2"></i>Resumen del Pedido
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-white">Subtotal:</span>
+                                    <span id="orderSubtotal" class="text-white">S/ 0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="text-white">Descuento:</span>
+                                    <span class="text-success" id="orderDiscount">-S/ 0.00</span>
+                                </div>
+                                <hr class="border-accent">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <strong class="fs-5 text-white">Total:</strong>
+                                    <strong class="fs-4 text-gold" id="orderTotal">S/ 0.00</strong>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="promoCode" class="form-label small text-white-70">Código promocional</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control bg-dark border-accent text-white" id="promoCode" placeholder="Ingresa código">
+                                        <button class="btn btn-outline-gold text-white-50" type="button" id="applyPromo">Aplicar</button>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-warning w-100 py-2 mb-3" id="checkoutBtn" disabled>
+                                    <i class="bi bi-credit-card me-2"></i>Proceder al Pago
+                                </button>
+                                
+                                <div class="text-center">
+                                    <a href="carta.html" class="btn btn-outline-light btn-sm w-100">
+                                        <i class="bi bi-arrow-left me-1"></i>Seguir Comprando
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña Mis Pedidos -->
+            <div class="tab-pane fade" id="pedidos" role="tabpanel" aria-labelledby="pedidos-tab">
+                <div class="card bg-medium border-accent shadow-gold">
+                    <div class="card-header bg-dark border-accent">
+                        <h5 class="mb-0 text-gold">
+                            <i class="bi bi-bag me-2"></i>Historial de Pedidos
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="ordersList">
+                            <!-- Aquí se cargarán los pedidos -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="container-fluid text-light py-5 border-top border-accent mt-5">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-12 col-md-4">
+                    <h3 class="h4 fw-bold text-gold mb-4">KIZZEZ</h3>
+                    <p class="text-white-70 mb-0">Café con alma, sabor con tradición</p>
+                    <p class="text-white-70 mt-3"><i class="bi bi-geo-alt me-2"></i>Av. Principal 123, Los Olivos - Lima</p>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-4">Enlaces rápidos</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3"><a href="carta.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Nuestra carta</a></li>
+                        <li class="mb-3"><a href="servicios.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Promociones</a></li>
+                        <li class="mb-3"><a href="reservas.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Reservas</a></li>
+                        <li class="mb-3"><a href="carta.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Delivery</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-4">Síguenos</h6>
+                    <div class="d-flex gap-3 mb-4">
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+                    </div>
+
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-3">Contacto</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>+51 954 651 321</p>
+                    <p class="mb-0"><i class="bi bi-clock me-2"></i>Lun-Dom: 07:00 - 21:00</p>
+                </div>
+            </div>
+
+            <div class="text-center text-white-50 small mt-5 pt-3 border-top border-accent">© <span id="year"></span> Kizzez. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- Agregar antes de los otros scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Scripts -->
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/cartManager.js"></script>
+    <script src="src/js/scriptCarrito.js"></script>
+    <script src="src/js/userManager.js"></script>
+
+    
+    <script>
+        // Establecer el año actual en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

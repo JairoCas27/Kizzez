@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kizzez | Login</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleInicio.css">
+    <link rel="stylesheet" href="src/css/styleLogin.css">
+</head>
+<body class="bg-custom-dark">
+    <!-- Bootstrap JS (necesario para componentes) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- TopBar -->
+    <div class="bg-dark border-bottom border-accent py-2">
+        <div class="container d-flex justify-content-between small text-white-50">
+            <div><i class="bi bi-clock me-1"></i> Lun - Dom: 07:00 - 21:00</div>
+            <div><i class="bi bi-telephone me-1"></i> +51 954 651 321 • Envíos en <strong class="text-gold">24h</strong></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky-top w-100">
+        <nav class="navbar navbar-expand-md navbar-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Inicio Kizzez">
+                    <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="64" height="64" loading="lazy">
+                    <span class="fw-bold">KIZZEZ</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav text-uppercase fw-semibold">
+                        <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="carta.html">Carta</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <!-- Dropdown usuario -->
+                    <div class="dropdown">
+                        <a class="text-white text-decoration-none d-flex align-items-center dropdown-toggle" href="#" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="button">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="login.html" data-action="login">Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="registrarse.html" data-action="register">Registrarse</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Carrito -->
+                    <a href="#" class="text-white text-decoration-none position-relative" aria-label="Carrito">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold text-dark" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN: LOGIN -->
+    <main class="container my-5 py-4">
+        <div class="row g-0 align-items-center">
+            <!-- Lado izquierdo: imagen -->
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="src/img/contenido/cafe2.jpg" alt="Café Kizzez" class="auth-side-img" />
+            </div>
+
+            <!-- Lado derecho: Card con tabs -->
+            <div class="col-lg-6">
+                <div class="card auth-card cascading-right p-3">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h3 class="fw-bold text-gold mb-1">Accede a tu cuenta</h3>
+                                <p class="small text-white-70 mb-0">Inicia sesión o crea tu cuenta para pedir y recibir promociones.</p>
+                            </div>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='index.html'"></button>
+                        </div>
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs auth-tabs mb-4" id="authTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">
+                                    Iniciar Sesión
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab">
+                                    Registrarse
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab content -->
+                        <div class="tab-content" id="authTabContent">
+                            <!-- LOGIN -->
+                            <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                <form id="loginForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="loginEmail" class="form-label">Nombre de Usuario</label>
+                                        <input type="text" class="form-control" id="loginEmail" required>
+                                        <div class="invalid-feedback">Por favor ingresa tu usuario o email.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label">Contraseña</label>
+                                        <div class="password-input-group">
+                                            <input type="password" class="form-control" id="loginPassword" required>
+                                            <button type="button" class="password-toggle" id="toggleLoginPassword">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="invalid-feedback">Por favor ingresa tu contraseña.</div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label small text-white-70" for="rememberMe">Recordarme</label>
+                                        </div>
+                                        <a href="RecuperarContra.html" class="small text-gold">¿Olvidaste tu contraseña?</a>
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100 fw-semibold py-2">
+                                        Iniciar Sesión
+                                    </button>
+                                </form>
+                                <div class="text-center mt-3">
+                                    <p class="small text-white-70 mb-0">¿No tienes cuenta? <a href="#" class="text-gold" onclick="document.getElementById('register-tab').click()">Regístrate</a></p>
+                                </div>
+                            </div>
+
+                            <!-- REGISTER -->
+                            <div class="tab-pane fade" id="register" role="tabpanel">
+                                <form id="registerForm" novalidate>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registerFirstName" class="form-label">Nombre</label>
+                                            <input type="text" class="form-control" id="registerFirstName" required>
+                                            <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registerLastName" class="form-label">Apellido</label>
+                                            <input type="text" class="form-control" id="registerLastName" required>
+                                            <div class="invalid-feedback">Por favor ingresa tu apellido.</div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registerUsername" class="form-label">Usuario</label>
+                                        <input type="text" class="form-control" id="registerUsername" required>
+                                        <div class="invalid-feedback">Por favor ingresa un nombre de usuario.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registerEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="registerEmail" required>
+                                        <div class="invalid-feedback">Por favor ingresa un email válido.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registerPassword" class="form-label">Contraseña</label>
+                                        <div class="password-input-group">
+                                            <input type="password" class="form-control" id="registerPassword" required>
+                                            <button type="button" class="password-toggle" id="toggleRegisterPassword">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres.</div>
+                                        <div class="password-strength">
+                                            <div class="password-strength-bar" id="registerPasswordStrengthBar"></div>
+                                        </div>
+                                        <small class="text-warning">La contraseña debe tener al menos 6 caracteres.</small>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registerDni" class="form-label">DNI (Opcional)</label>
+                                            <input type="text" class="form-control" id="registerDni">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registerPhone" class="form-label">Teléfono (Opcional)</label>
+                                            <input type="tel" class="form-control" id="registerPhone">
+                                        </div>
+                                    </div>
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                        <label class="form-check-label small text-white-70" for="termsCheck">
+                                            Acepto los <a href="#" class="text-gold">términos y condiciones</a>
+                                        </label>
+                                        <div class="invalid-feedback">Debes aceptar los términos y condiciones.</div>
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100 fw-semibold py-2">
+                                        Registrarse
+                                    </button>
+                                </form>
+                                <div class="text-center mt-3">
+                                    <p class="small text-white-70 mb-0">¿Ya tienes cuenta? <a href="#" class="text-gold" onclick="document.getElementById('login-tab').click()">Inicia sesión</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">KIZZEZ</h5>
+                    <p>Café de especialidad, repostería artesanal y un ambiente cálido para tus mejores momentos.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Contacto</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>Av. Principal 123, Los Olivos - Lima</p>
+                    <p><i class="bi bi-telephone me-2"></i>+51 954 651 321</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@kizzez.com</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Horario</h5>
+                    <p>Lunes - Domingo</p>
+                    <p>7:00 AM - 9:00 PM</p>
+                    <p class="text-gold">Delivery 24/7</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Kizzez Café. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/scriptLogin.js"></script>
+    <script src="src/js/userManager.js"></script>
+    
+    <script>
+        // Password toggle functionality
+        function setupPasswordToggles() {
+            // Login password toggle
+            const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+            const loginPassword = document.getElementById('loginPassword');
+            
+            if (toggleLoginPassword && loginPassword) {
+                toggleLoginPassword.addEventListener('click', function() {
+                    const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                    loginPassword.setAttribute('type', type);
+                    
+                    // Toggle eye icon
+                    const icon = this.querySelector('i');
+                    if (type === 'password') {
+                        icon.classList.remove('bi-eye-slash');
+                        icon.classList.add('bi-eye');
+                    } else {
+                        icon.classList.remove('bi-eye');
+                        icon.classList.add('bi-eye-slash');
+                    }
+                });
+            }
+
+            // Register password toggle
+            const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+            const registerPassword = document.getElementById('registerPassword');
+            
+            if (toggleRegisterPassword && registerPassword) {
+                toggleRegisterPassword.addEventListener('click', function() {
+                    const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                    registerPassword.setAttribute('type', type);
+                    
+                    // Toggle eye icon
+                    const icon = this.querySelector('i');
+                    if (type === 'password') {
+                        icon.classList.remove('bi-eye-slash');
+                        icon.classList.add('bi-eye');
+                    } else {
+                        icon.classList.remove('bi-eye');
+                        icon.classList.add('bi-eye-slash');
+                    }
+                });
+            }
+
+            // Password strength indicator for register form
+            const registerPasswordInput = document.getElementById('registerPassword');
+            const strengthBar = document.getElementById('registerPasswordStrengthBar');
+            
+            if (registerPasswordInput && strengthBar) {
+                registerPasswordInput.addEventListener('input', function(e) {
+                    const password = e.target.value;
+                    
+                    let strength = 0;
+                    
+                    if (password.length >= 6) strength += 1;
+                    if (password.length >= 8) strength += 1;
+                    if (/[a-z]/.test(password)) strength += 1;
+                    if (/[A-Z]/.test(password)) strength += 1;
+                    if (/[0-9]/.test(password)) strength += 1;
+                    if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                    
+                    strengthBar.className = 'password-strength-bar';
+                    
+                    if (strength <= 2) {
+                        strengthBar.classList.add('password-strength-weak');
+                    } else if (strength <= 4) {
+                        strengthBar.classList.add('password-strength-medium');
+                    } else {
+                        strengthBar.classList.add('password-strength-strong');
+                    }
+                });
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            setupPasswordToggles();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizzez | Compra Exitosa</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .success-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border: none;
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+        }
+        
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .status-pending {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            
+            <h1 class="text-success mb-3">¡Compra Exitosa!</h1>
+            <p class="lead mb-4">Tu pedido ha sido procesado correctamente y está <span class="status-pending">PENDIENTE</span></p>
+            
+            <div class="order-details text-start">
+                <h5 class="mb-4">Detalles de tu pedido:</h5>
+                
+                <div class="row mb-2">
+                    <div class="col-6"><strong>Número de Orden:</strong></div>
+                    <div class="col-6" id="orderNumber">Cargando...</div>
+                </div>
+                
+                <div class="row mb-2">
+                    <div class="col-6"><strong>Cliente:</strong></div>
+                    <div class="col-6" id="customerName">Cargando...</div>
+                </div>
+                
+                <div class="row mb-2">
+                    <div class="col-6"><strong>Total Pagado:</strong></div>
+                    <div class="col-6 text-success fw-bold" id="totalAmount">Cargando...</div>
+                </div>
+                
+                <div class="row mb-2">
+                    <div class="col-6"><strong>Método de Pago:</strong></div>
+                    <div class="col-6" id="paymentMethod">Cargando...</div>
+                </div>
+                
+                <div class="row mb-2">
+                    <div class="col-6"><strong>Estado:</strong></div>
+                    <div class="col-6"><span class="badge bg-warning" id="orderStatus">PENDIENTE</span></div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-6"><strong>Fecha:</strong></div>
+                    <div class="col-6" id="orderDate">Cargando...</div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mb-4">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Pedido en proceso:</strong> Hemos enviado la boleta de compra a tu correo electrónico. 
+                Tu pedido está <strong>PENDIENTE</strong> y será procesado pronto. Puedes revisar el estado en "Mis Pedidos".
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <button class="btn btn-primary" id="downloadInvoiceBtn">
+                    <i class="bi bi-download me-2"></i>Descargar Boleta PDF
+                </button>
+                <a href="carrito.html" class="btn btn-outline-success" id="viewOrdersBtn">
+                    <i class="bi bi-list-check me-2"></i>Ver Mis Pedidos
+                </a>
+                <a href="carta.html" class="btn btn-success">
+                    <i class="bi bi-cup-hot me-2"></i>Seguir Comprando
+                </a>
+            </div>
+            
+            <div class="mt-4">
+                <small class="text-muted">
+                    ¿Necesitas ayuda? <a href="contacto.html">Contáctanos</a>
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar datos del pedido exitoso
+            const lastOrder = localStorage.getItem('lastOrder');
+            
+            if (lastOrder) {
+                const orderData = JSON.parse(lastOrder);
+                
+                document.getElementById('orderNumber').textContent = orderData.orderNumber;
+                document.getElementById('customerName').textContent = orderData.customerName;
+                document.getElementById('totalAmount').textContent = `S/ ${orderData.totalAmount.toFixed(2)}`;
+                document.getElementById('paymentMethod').textContent = orderData.paymentMethod;
+                document.getElementById('orderStatus').textContent = orderData.status || 'PENDIENTE';
+                document.getElementById('orderDate').textContent = new Date(orderData.timestamp).toLocaleString('es-ES');
+                
+                // Configurar botón de descarga
+                document.getElementById('downloadInvoiceBtn').addEventListener('click', function() {
+                    if (orderData.orderId && !orderData.simulated) {
+                        // Descargar boleta real
+                        downloadInvoice(orderData.orderId);
+                    } else {
+                        // Simular descarga para pedidos simulados
+                        alert('Para pedidos reales, la boleta se descargará automáticamente. Este es un pedido de demostración.');
+                    }
+                });
+                
+                // Configurar botón de ver pedidos
+                document.getElementById('viewOrdersBtn').addEventListener('click', function() {
+                    // Ir a la pestaña de pedidos en carrito.html
+                    localStorage.setItem('redirectToOrders', 'true');
+                });
+                
+                // Mostrar notificación de éxito
+                showSuccessNotification(orderData);
+                
+                // Limpiar carrito definitivamente
+                localStorage.removeItem('cart');
+                
+            } else {
+                // Si no hay datos, redirigir al carrito
+                alert('No se encontraron datos de la compra. Redirigiendo al carrito...');
+                window.location.href = 'carrito.html';
+            }
+        });
+
+        function downloadInvoice(orderId) {
+            // Simular descarga de boleta
+            console.log('Descargando boleta para orden:', orderId);
+            alert('La boleta se está descargando...');
+            
+            // En una implementación real, aquí iría:
+            // window.open(`http://localhost:8080/api/boletas/orden/${orderId}`, '_blank');
+        }
+
+        function showSuccessNotification(orderData) {
+            // Mostrar notificación del sistema si está disponible
+            if (window.cartManager && typeof window.cartManager.showToast === 'function') {
+                window.cartManager.showToast('¡Compra realizada exitosamente! Revisa tu email para la boleta.', 'success');
+            }
+            
+            // También podrías integrar con notificaciones del navegador
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("Kizzez Café - Compra Exitosa", {
+                    body: `Tu pedido #${orderData.orderNumber} ha sido procesado. Revisa tu email.`,
+                    icon: "src/img/logos/logo_Kizzez02.png"
+                });
+            }
+        }
+
+        // Verificar si hay redirección a pedidos
+        if (localStorage.getItem('redirectToOrders') === 'true') {
+            localStorage.removeItem('redirectToOrders');
+            // Si estamos en carrito.html, activar la pestaña de pedidos
+            setTimeout(() => {
+                const pedidosTab = document.getElementById('pedidos-tab');
+                if (pedidosTab) {
+                    pedidosTab.click();
+                }
+            }, 100);
+        }
+
+        // Limpiar localStorage después de mostrar la página de éxito
+        window.addEventListener('beforeunload', function() {
+            // Mantener lastOrder para futuras referencias, pero limpiar otros datos
+            localStorage.removeItem('pendingOrder');
+            localStorage.removeItem('cartBackup');
+        });
+    </script>
+</body>
+</html>

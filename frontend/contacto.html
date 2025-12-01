@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizzez | Contacto</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleInicio.css">
+    <link rel="stylesheet" href="src/css/styleContacto.css">
+    <link rel="stylesheet" href="src/css/styleUsuario.css">
+</head>
+<body class="bg-custom-dark">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- BARRA SUPERIOR: horario y teléfono -->
+    <div class="bg-dark border-bottom border-accent py-2">
+        <div class="container d-flex justify-content-between small text-white-50">
+            <div><i class="bi bi-clock me-1"></i> Lun - Dom: 07:00 - 21:00</div>
+            <div><i class="bi bi-telephone me-1"></i> +51 954 651 321 • Envíos en <strong class="text-gold">24h</strong></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky-top w-100">
+        <nav class="navbar navbar-expand-md navbar-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Inicio Kizzez">
+                    <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="64" height="64" loading="lazy">
+                    <span class="fw-bold">KIZZEZ</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav text-uppercase fw-semibold">
+                        <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="carta.html">Carta</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item px-2"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <!-- Dropdown usuario -->
+                    <div class="dropdown">
+                        <a class="text-white text-decoration-none d-flex align-items-center dropdown-toggle" href="#" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="button">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="login.html" data-action="login">Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="registrarse.html" data-action="register">Registrarse</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Carrito -->
+                    <a href="#" class="text-white text-decoration-none position-relative" 
+                    data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Carrito">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold text-dark" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="container my-5 py-4">
+        <div class="contact-header">
+            <h2 class="fw-bold display-4 text-gold mb-3">Contáctanos ☕️</h2>
+            <p class="contact-subtitle">¿Tienes alguna consulta o simplemente quieres compartir tu experiencia? ¡No dudes en escribirnos! ✨</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Formulario de contacto -->
+            <div class="col-lg-6">
+                <div class="contact-form-container">
+                    <h4 class="text-gold mb-4">¡Queremos saber de ti! 😄</h4>
+                    
+                    <!-- FORMULARIO: usa Bootstrap validation y muestra Toast al enviar -->
+                    <form id="contactForm" novalidate>
+                        <div class="mb-4">
+                            <label for="name" class="form-label">Tu nombre</label>
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="Ingresa tu nombre completo">
+                            <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label">Correo electrónico 📧</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="tu@email.com">
+                            <div class="invalid-feedback">Por favor ingresa un correo válido.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Tu mensaje ☕️</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                            <div class="invalid-feedback">Por favor escribe tu mensaje.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning btn-lg w-100">
+                            <i class="bi bi-send me-2"></i>Enviar mensaje 🚀
+                        </button>
+                    </form>
+
+                    <!-- Redes sociales -->
+                    <div class="mt-5 pt-4 border-top border-accent">
+                        <h4 class="text-gold mb-4">Síguenos en nuestras redes sociales 📱</h4>
+                        <div class="social-icons d-flex gap-3">
+                            <a href="https://www.facebook.com/kizzez" class="text-white" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Kizzez">
+                                <i class="bi bi-facebook fs-5" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.instagram.com/kizzez" class="text-white" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Kizzez">
+                                <i class="bi bi-instagram fs-5" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@kizzez" class="text-white" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Kizzez">
+                                <i class="bi bi-tiktok fs-5" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://wa.me/51954651321" class="text-white" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Kizzez">
+                                <i class="bi bi-whatsapp fs-5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa e Información -->
+            <div class="col-lg-6">
+                <div class="contact-info-card mb-4">
+                    <h4 class="text-center fw-bold text-gold mb-4">Ubícanos en el mapa 📍</h4>
+                    <iframe
+                        title="Mapa - Kizzez Los Olivos"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.3119596254082!2d-77.07276692403863!3d-11.952889888276612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d1d877f532d7%3A0x8db19fe8e1f40feb!2sUniversidad%20Tecnol%C3%B3gica%20del%20Per%C3%BA!5e0!3m2!1ses-419!2spe!4v1756589481226!5m2!1ses-419!2spe"
+                        width="100%" height="300" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div class="contact-info-card">
+                    <h4 class="text-gold mb-4">Nos encuentras aquí 📍</h4>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-geo-alt text-gold fs-5 me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-gold mb-1">Dirección</h6>
+                                    <p class="text-white-70 mb-0">Av. Principal 123, Los Olivos - Lima</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-telephone text-gold fs-5 me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-gold mb-1">Teléfono</h6>
+                                    <p class="text-white-70 mb-0">+51 954 651 321</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-envelope text-gold fs-5 me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-gold mb-1">Email</h6>
+                                    <p class="text-white-70 mb-0">info@kizzez.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-clock text-gold fs-5 me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-gold mb-1">Horario de Atención</h6>
+                                    <p class="text-white-70 mb-0">Lun - Dom: 07:00 - 21:00</p>
+                                    <p class="text-gold small mb-0">Delivery 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preguntas frecuentes -->
+                <div class="contact-info-card mt-4">
+                    <h4 class="text-gold mb-4">Preguntas Frecuentes</h4>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-accent bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    ¿Hacen delivery?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-white-70">
+                                    Sí, hacemos delivery 24/7 en toda Lima. El tiempo de entrega es de 30-45 minutos.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-accent bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    ¿Puedo reservar para eventos especiales?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-white-70">
+                                    Claro, ofrecemos servicios de catering y espacios para eventos especiales. Contáctanos para más detalles.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-accent bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    ¿Tienen opciones veganas/sin gluten?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-white-70">
+                                    Sí, tenemos una variedad de opciones veganas y sin gluten. Consulta nuestra carta o pregúntanos directamente.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTONES FLOTANTES -->
+    <a href="https://wa.me/51954651321" class="btn btn-success rounded-circle shadow floating-btn btn-whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-whatsapp fs-4" aria-hidden="true"></i>
+    </a>
+
+    <a href="carta.html" class="btn btn-warning rounded-pill shadow floating-btn btn-order" aria-label="Pedir ahora">
+        <i class="bi bi-bag-fill me-2" aria-hidden="true"></i> Pedir ahora
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="container-fluid text-light py-5 border-top border-accent mt-5">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-12 col-md-4">
+                    <h3 class="h4 fw-bold text-gold mb-4">KIZZEZ</h3>
+                    <p class="text-white-70 mb-0">Café con alma, sabor con tradición</p>
+                    <p class="text-white-70 mt-3"><i class="bi bi-geo-alt me-2"></i>Av. Principal 123, Los Olivos - Lima</p>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-4">Enlaces rápidos</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3"><a href="carta.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Nuestra carta</a></li>
+                        <li class="mb-3"><a href="servicios.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Promociones</a></li>
+                        <li class="mb-3"><a href="reservas.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Reservas</a></li>
+                        <li class="mb-3"><a href="carta.html" class="text-white text-decoration-none d-flex align-items-center"><i class="bi bi-caret-right-fill text-gold me-2"></i>Delivery</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-4">Síguenos</h6>
+                    <div class="d-flex gap-3 mb-4">
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="text-white text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-medium" style="width: 40px; height: 40px;"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+                    </div>
+
+                    <h6 class="fw-semibold text-uppercase small text-white-70 mb-3">Contacto</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>+51 954 651 321</p>
+                    <p class="mb-0"><i class="bi bi-clock me-2"></i>Lun-Dom: 07:00 - 21:00</p>
+                </div>
+            </div>
+
+            <div class="text-center text-white-50 small mt-5 pt-3 border-top border-accent">© <span id="year"></span> Kizzez. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-accent">
+                <div class="modal-header border-accent">
+                    <h5 class="modal-title text-gold" id="cartModalLabel">
+                        <i class="bi bi-cart3 me-2"></i>Tu Carrito de Compras
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartModalContent">
+                        <!-- Contenido dinámico del carrito -->
+                        <div class="text-center text-white-50 py-4">
+                            <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                            <p class="mb-0">Tu carrito está vacío</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-accent">
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-white">Subtotal:</span>
+                            <span class="text-gold fw-bold fs-5" id="cartModalSubtotal">S/ 0.00</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="carrito.html" class="btn btn-warning btn-lg">
+                                <i class="bi bi-bag-check me-2"></i>Ver Carrito Completo
+                            </a>
+                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Seguir Comprando</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/js/scriptContacto.js"></script>
+    <script src="src/js/cartManager.js"></script>
+    <script src="src/js/userManager.js"></script>
+
+    <script>
+        // Establecer el año actual en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Boleta Kizzez Café</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #3c2a21, #5a3928);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #d4a574;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .order-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #d4a574;
+        }
+        .order-info p {
+            margin: 8px 0;
+        }
+        .contact-info {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #ffecb3;
+        }
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .btn {
+            display: inline-block;
+            background: #d4a574;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .thank-you {
+            text-align: center;
+            font-size: 18px;
+            color: #3c2a21;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kizzez Café</h1>
+            <p>Especialistas en café de calidad</p>
+        </div>
+        
+        <div class="content">
+            <div class="thank-you">
+                <strong>¡Gracias por tu compra!</strong>
+            </div>
+            
+            <p>Hemos procesado tu pedido exitosamente. Adjuntamos tu boleta electrónica para que la conserves.</p>
+            
+            <div class="order-info">
+                <p><strong>Número de Pedido:</strong> <span th:text="${orderNumber}">ORD-123456</span></p>
+                <p><strong>Fecha:</strong> <span th:text="${fecha}">29/11/2024</span></p>
+                <p><strong>Estado:</strong> Completado</p>
+            </div>
+            
+            <p>Puedes presentar esta boleta para cualquier consulta o reclamo.</p>
+            
+            <div class="contact-info">
+                <p><strong>¿Tienes alguna pregunta?</strong></p>
+                <p>📧 info@kizzez.com</p>
+                <p>📞 +51 954 651 321</p>
+                <p>📍 Av. Principal 123, Los Olivos - Lima</p>
+                <p>🕒 Horario: Lun-Dom 07:00 - 21:00</p>
+            </div>
+            
+            <p style="text-align: center;">
+                <strong>¡Esperamos verte pronto!</strong>
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2024 Kizzez Café. Todos los derechos reservados.</p>
+            <p>Este es un correo automático, por favor no respondas a este mensaje.</p>
+        </div>
+    </div>
+</body>
+</html>

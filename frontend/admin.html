@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kizzez | Admin</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleAdmin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside id="admin-sidebar-fixed" class="admin-sidebar-fixed" role="navigation" aria-label="Panel lateral">
+        <div class="sidebar-top d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+                <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="50" height="50" loading="lazy">
+                <span class="sidebar-brand-text fw-bold">Kizzez Admin</span>
+            </div>
+            <button id="sidebarToggle" class="btn btn-icon" aria-label="Alternar menú" aria-expanded="true" title="Mostrar/ocultar menú">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+        </div>
+
+        <nav id="admin-nav" class="sidebar-nav px-1" aria-label="Navegación principal">
+            <a href="#" class="sidebar-item active" data-section="dashboard" data-bs-toggle="tooltip" data-bs-placement="right" title="Dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span class="label">Dashboard</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="users" data-bs-toggle="tooltip" data-bs-placement="right" title="Usuarios">
+                <i class="bi bi-people"></i>
+                <span class="label">Usuarios</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="products" data-bs-toggle="tooltip" data-bs-placement="right" title="Productos">
+                <i class="bi bi-cup-hot"></i>
+                <span class="label">Productos</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="orders" data-bs-toggle="tooltip" data-bs-placement="right" title="Pedidos">
+                <i class="bi bi-cart-check"></i>
+                <span class="label">Pedidos</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="earnings" data-bs-toggle="tooltip" data-bs-placement="right" title="Ganancias">
+                <i class="bi bi-currency-dollar"></i>
+                <span class="label">Ganancias</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="coupons" data-bs-toggle="tooltip" data-bs-placement="right" title="Cupones">
+                <i class="bi bi-ticket-perforated"></i>
+                <span class="label">Cupones</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="activity" data-bs-toggle="tooltip" data-bs-placement="right" title="Actividad">
+                <i class="bi bi-clock-history"></i>
+                <span class="label">Actividad</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="sidebar-brand d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle fs-3 text-gold" aria-hidden="true"></i>
+                <div class="sidebar-brand-text">
+                    <div class="fw-bold" id="adminUsername">Administrador</div>
+                    <div class="small text-white-50" id="adminEmail">admin@kizzez.com</div>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="Cajero.html" class="btn btn-outline-light" aria-label="Módulo Cajero">
+                    <i class="bi bi-cash-coin me-1"></i> Módulo Cajero
+                </a>
+                <a href="contador.html" class="btn btn-outline-light" aria-label="Módulo Contador">
+                    <i class="bi bi-calculator me-1"></i> Módulo Contador
+                </a>
+                <a href="index.html" class="btn btn-outline-light" aria-label="Ir al sitio web">
+                    <i class="bi bi-house me-1"></i> Ir al Inicio
+                </a>
+                <button id="logout-btn" class="btn btn-outline-light" aria-label="Cerrar sesión">
+                    <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container my-4">
+        <div class="row g-3">
+            <!-- CONTENT -->
+            <section class="col-12 col-lg-12">
+                <!-- Dashboard -->
+                <div id="dashboard" class="admin-content section active" aria-live="polite">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h2 class="h5 text-gold mb-1">Resumen</h2>
+                            <p class="small-muted mb-0">Visión general rápida del negocio</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshDataBtn" aria-label="Actualizar datos">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6 col-md-3">
+                            <div class="admin-stats-card">
+                                <div class="small-muted">Pedidos totales</div>
+                                <div class="h3 admin-stats-number" id="stat-orders">0</div>
+                                <div class="small-muted">Hoy: <span id="stat-orders-today">0</span></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="admin-stats-card">
+                                <div class="small-muted">Ingresos estimados</div>
+                                <div class="h3 admin-stats-number" id="stat-revenue">S/ 0.00</div>
+                                <div class="small-muted">Promedio: <span id="stat-avg">S/ 0.00</span></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="admin-stats-card">
+                                <div class="small-muted">Productos</div>
+                                <div class="h3 admin-stats-number" id="stat-products">0</div>
+                                <div class="small-muted">Stock total: <span id="stat-stock">0</span></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="admin-stats-card">
+                                <div class="small-muted">Usuarios Registrados</div>
+                                <div class="h3 admin-stats-number" id="stat-users">0</div>
+                                <div class="small-muted">Total de clientes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-8">
+                            <div class="mb-3">
+                                <h3 class="h6 text-gold">Ventas por producto</h3>
+                                <div id="salesChartWrapper">
+                                    <canvas id="salesChart" height="200" aria-label="Gráfico de ventas"></canvas>
+                                    <div id="salesChartFallback" class="chart-fallback visually-hidden">No hay datos de ventas disponibles</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="h6 text-gold mb-2">Pedidos recientes</h3>
+                                <div class="table-responsive">
+                                    <table class="table align-middle">
+                                        <thead>
+                                            <tr class="admin-table">
+                                                <th scope="col">#</th>
+                                                <th scope="col">Cliente</th>
+                                                <th scope="col">Total</th>
+                                                <th scope="col">Estado</th>
+                                                <th scope="col">Fecha</th>
+                                                <th scope="col">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dashboard-recent-orders"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="mb-3">
+                                <h3 class="h6 text-gold">Alertas</h3>
+                                <ul class="list-unstyled" id="alertsList"></ul>
+                            </div>
+
+                            <div>
+                                <h3 class="h6 text-gold">Actividad reciente</h3>
+                                <div id="activityFeed" style="max-height:320px; overflow:auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS -->
+                <div id="products" class="admin-content section" aria-hidden="true">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 text-gold mb-0">Gestión de Productos</h2>
+                            <small class="small-muted">Agregar, editar, buscar y exportar productos</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <input id="searchInput" class="form-control form-control-sm" placeholder="Buscar producto..." style="min-width:220px;" aria-label="Buscar producto">
+                            <select id="filterCategory" class="form-select form-select-sm" aria-label="Filtrar por categoría">
+                                <option value="">Categorías</option>
+                            </select>
+                            <select id="filterStatus" class="form-select form-select-sm" aria-label="Filtrar por estado">
+                                <option value="">Estado</option>
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                            <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#productModal" id="openAddBtn">
+                                <i class="bi bi-plus-lg me-1"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="admin-table">
+                                    <th scope="col">Imagen</th>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Precio</th>
+                                    <th scope="col">Stock</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ORDERS -->
+                <div id="orders" class="admin-content section" aria-hidden="true">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 text-gold mb-0">Pedidos</h2>
+                            <small class="small-muted">Ver, filtrar y actualizar estados</small>
+                        </div>
+                        <div>
+                            <a href="Cajero.html" class="btn btn-sm btn-outline-warning" target="_blank">
+                                <i class="bi bi-graph-up me-1"></i> Realizar Pedidos
+                            </a>
+                        </div>
+                        <!-- En la sección de pedidos, modificar los filtros: -->
+                        <div class="d-flex gap-2">
+                            <input type="text" id="ordersUserFilter" class="form-control form-control-sm" placeholder="Filtrar por cliente..." aria-label="Filtrar por cliente">
+                            <input type="date" id="ordersDateFilter" class="form-control form-control-sm" aria-label="Filtrar por fecha">
+                            <select id="ordersFilter" class="form-select form-select-sm" aria-label="Filtrar pedidos">
+                                <option value="">Estado</option>
+                                <option value="PENDING">Pendiente</option>
+                                <option value="COMPLETED">Completado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="admin-table">
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Items</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">F. Solicitud</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- EARNINGS -->
+                <div id="earnings" class="admin-content section" aria-hidden="true">
+                    <h2 class="h5 text-gold mb-3">Reporte de Ganancias</h2>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <a href="contador.html" class="btn btn-sm btn-outline-warning" target="_blank">
+                                <i class="bi bi-graph-up me-1"></i> Revisar Estadísticas
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="card p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Ganancia Total</h6>
+                                        <div class="h4 text-success" id="total-earnings">S/ 0.00</div>
+                                    </div>
+                                    <i class="bi bi-graph-up-arrow fs-1 text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Pedidos Totales</h6>
+                                        <div class="h6" id="total-orders">0</div>
+                                    </div>
+                                    <i class="bi bi-cart-check fs-1 text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Promedio por Pedido</h6>
+                                        <div class="h6" id="avg-per-order">S/ 0.00</div>
+                                    </div>
+                                    <i class="bi bi-calculator fs-1 text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="admin-table">
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Unidades Vendidas</th>
+                                    <th scope="col">Precio Unitario</th>
+                                    <th scope="col">Ganancia Total</th>
+                                    <th scope="col">% del Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="earnings-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USERS -->
+                <div id="users" class="admin-content section" aria-hidden="true">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 text-gold mb-0">Gestión de Usuarios</h2>
+                            <small class="small-muted">Agregar, editar y administrar usuarios del sistema</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <input id="searchUsersInput" class="form-control form-control-sm" placeholder="Buscar usuario..." style="min-width:220px;" aria-label="Buscar usuario">
+                            <select id="filterUserStatus" class="form-select form-select-sm" aria-label="Filtrar por estado">
+                                <option value="">Todos</option>
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                            <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#userModal" id="addUserBtn">
+                                <i class="bi bi-plus-lg me-1"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas para alternar entre tipos de usuarios -->
+                    <ul class="nav nav-tabs mb-3" id="userTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="registered-users-tab" data-bs-toggle="tab" data-bs-target="#registered-users" type="button" role="tab" aria-controls="registered-users" aria-selected="true">
+                                Usuarios Registrados
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="admin-users-tab" data-bs-toggle="tab" data-bs-target="#admin-users" type="button" role="tab" aria-controls="admin-users" aria-selected="false">
+                                Personal Administrativo
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="userTabsContent">
+                        <!-- Pestaña de usuarios registrados -->
+                        <div class="tab-pane fade show active" id="registered-users" role="tabpanel" aria-labelledby="registered-users-tab">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr class="admin-table">
+                                            <th scope="col">Foto</th>
+                                            <th scope="col">Nombres</th>
+                                            <th scope="col">Apellidos</th>
+                                            <th scope="col">DNI</th>
+                                            <th scope="col">Correo</th>
+                                            <th scope="col">Rol</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col">Historial</th>
+                                            <th scope="col">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="registered-users-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña de personal administrativo -->
+                        <div class="tab-pane fade" id="admin-users" role="tabpanel" aria-labelledby="admin-users-tab">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr class="admin-table">
+                                            <th scope="col">Foto</th>
+                                            <th scope="col">Nombres</th>
+                                            <th scope="col">Apellidos</th>
+                                            <th scope="col">DNI</th>
+                                            <th scope="col">Correo</th>
+                                            <th scope="col">Rol</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COUPONS -->
+                <div id="coupons" class="admin-content section" aria-hidden="true">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 text-gold mb-0">Cupones y Promociones</h2>
+                            <small class="small-muted">Crear y gestionar códigos de descuento</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-warning" id="createCouponBtn">
+                                <i class="bi bi-plus-lg me-1"></i> Crear cupón
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="admin-table">
+                                    <th>Código</th>
+                                    <th>Descuento</th>
+                                    <th>Válido hasta</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="couponsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ACTIVITY -->
+                <div id="activity" class="admin-content section" aria-hidden="true">
+                    <h2 class="h5 text-gold mb-3">Registro de actividad</h2>
+                    <div id="activityLog" style="max-height:420px; overflow:auto;"></div>
+                    <div class="mt-3">
+                        <button id="clearActivityBtn" class="btn btn-sm btn-outline-danger">Limpiar registro</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="productForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-gold" id="productModalTitle">Nuevo producto</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="productId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                                <input id="productName" required class="form-control">
+                                <label class="form-label mt-2">Descripción</label>
+                                <textarea id="productDesc" rows="3" class="form-control"></textarea>
+                                <label class="form-label mt-2">Categoría <span class="text-danger">*</span></label>
+                                <select id="productCategory" class="form-select" required>
+                                    <option value="">Seleccionar categoría</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Precio (S/) <span class="text-danger">*</span></label>
+                                <input id="productPrice" type="number" step="0.01" min="0" required class="form-control">
+                                <label class="form-label mt-2">Stock <span class="text-danger">*</span></label>
+                                <input id="productStock" type="number" min="0" required class="form-control">
+                                <label class="form-label mt-2">Imagen (URL)</label>
+                                <input id="productImage" class="form-control" placeholder="URL de imagen">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="productActive" checked>
+                                    <label class="form-check-label">Activo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-warning" id="productSaveBtn">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER MODAL -->
+    <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="userForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-gold" id="userModalTitle">Nuevo Usuario</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="userId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombres <span class="text-danger">*</span></label>
+                                <input id="userFirstName" required class="form-control" placeholder="Ej: Juan">
+                                
+                                <label class="form-label mt-2">Apellidos <span class="text-danger">*</span></label>
+                                <input id="userLastName" required class="form-control" placeholder="Ej: Pérez">
+                                
+                                <label class="form-label mt-2">DNI (Opcional)</label>
+                                <input id="userDni" class="form-control" placeholder="Ej: 12345678" maxlength="8">
+
+                                <label class="form-label m-2">Teléfono (Opcional)</label>
+                                <input id="userPhone" class="form-control" placeholder="Ej: 987654321">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre de Usuario <span class="text-danger">*</span></label>
+                                <input id="userUsername" required class="form-control" placeholder="Ej: juanperez123">
+
+                                <label class="form-label mt-2">Correo Electrónico <span class="text-danger">*</span></label>
+                                <input id="userEmail" type="email" required class="form-control" placeholder="Ej: juan@ejemplo.com">
+                                
+                                <label class="form-label mt-2">Contraseña <span class="text-danger" id="passwordRequired">*</span></label>
+                                <input id="userPassword" type="password" class="form-control" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+                                
+                                <label class="form-label mt-2">Rol <span class="text-danger">*</span></label>
+                                <select id="userRole" class="form-select" required>
+                                    <option value="CLIENTE">Cliente</option>
+                                    <option value="ADMIN">Administrador</option>
+                                    <option value="CAJERO">Cajero</option>
+                                    <option value="CONTADOR">Contador</option>
+                                </select>
+                                
+                                <div class="form-check form-switch mt-3">
+                                    <input class="form-check-input" type="checkbox" id="userActive" checked>
+                                    <label class="form-check-label">Usuario Activo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-warning" id="userSaveBtn">Guardar Usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">Confirmar Eliminación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="deleteModalMessage">¿Está seguro de que desea eliminar este elemento?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COUPON MODAL -->
+    <div class="modal fade" id="couponModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="couponForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-gold">Nuevo Cupón</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Código <span class="text-danger">*</span></label>
+                            <input id="couponCode" required class="form-control" placeholder="EJ: VERANO20">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descuento (%) <span class="text-danger">*</span></label>
+                            <input id="couponDiscount" type="number" min="1" max="100" required class="form-control" placeholder="10">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de expiración <span class="text-danger">*</span></label>
+                            <input id="couponExpiry" type="date" required class="form-control">
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="couponActive" checked>
+                            <label class="form-check-label">Cupón activo</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-warning">Crear Cupón</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW MODAL -->
+    <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-gold" id="viewModalTitle">Detalles</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="viewModalBody">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER PURCHASE HISTORY MODAL -->
+    <div class="modal fade" id="userPurchaseHistoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-gold" id="userPurchaseHistoryModalTitle">Boletas de Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="userPurchaseHistoryContent">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para actualizar estado de pedido -->
+    <div class="modal fade" id="updateOrderStatusModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-gold">Actualizar Estado del Pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="mb-3">Pedido: <strong id="currentOrderId"></strong></p>
+                    <p class="mb-3">Estado actual: <span class="badge bg-warning" id="currentOrderStatus"></span></p>
+                    <p class="mb-4">Seleccione el nuevo estado:</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-warning btn-status-pending">
+                            <i class="bi bi-clock me-2"></i>Pendiente
+                        </button>
+                        <button type="button" class="btn btn-outline-success btn-status-completed">
+                            <i class="bi bi-check-circle me-2"></i>Completado
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- API Config -->
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/admin-api.js"></script>
+    <script src="src/js/roleNavigation.js"></script>
+    <!-- Admin Script -->
+    <script src="src/js/scriptAdmin.js"></script>
+    
+</body>
+</html>

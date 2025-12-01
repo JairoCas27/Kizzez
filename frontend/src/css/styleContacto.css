@@ -1,0 +1,200 @@
+/* Estilos específicos para la página de contacto */
+:root {
+    --gold: #b89146;
+}
+
+.bg-medium { 
+    background-color: rgba(255,255,255,0.06); 
+}
+
+/* Ajustes para small-screen spacing of toast container on narrow screens */
+@media (max-width: 575px) {
+    #toastContainer { 
+        right: .5rem; 
+        left: .5rem; 
+        bottom: .5rem; 
+    }
+    .position-fixed.bottom-0.end-0 { 
+        left: auto; 
+        right: .5rem; 
+        bottom: .5rem; 
+    }
+}
+
+.btn-warning {
+    background-color: var(--gold);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: var(--color-gold-light);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.form-control {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(213, 206, 163, 0.2);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(184, 145, 70, 0.25);
+    color: white;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.social-icons a {
+    color: #fff;
+    background-color: var(--color-medium);
+    padding: 12px;
+    border-radius: 50%;
+    margin: 5px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
+
+.social-icons a:hover {
+    background-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(184, 145, 70, 0.3);
+}
+
+iframe {
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(213, 206, 163, 0.2);
+}
+
+.contact-info-card {
+    background: linear-gradient(145deg, #2a1e16, #35261d);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(213, 206, 163, 0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: rgba(213, 206, 163, 0.3);
+}
+
+.social-logo-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.social-logo-container img {
+    width: 100%;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.social-icons-in-image {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons-in-image a {
+    color: #fff;
+    background-color: #333;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.social-icons-in-image a:hover {
+    background-color: var(--gold);
+}
+
+/* Estilos para el formulario de contacto mejorado */
+.contact-form-container {
+    background: linear-gradient(145deg, #2a1e16, #35261d);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(213, 206, 163, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.contact-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Animaciones para los íconos sociales */
+.social-icons a i {
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover i {
+    transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-form-container {
+        padding: 1.5rem;
+    }
+    
+    .contact-header h2 {
+        font-size: 2rem;
+    }
+    
+    .social-icons a {
+        width: 45px;
+        height: 45px;
+        padding: 10px;
+    }
+    
+    iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-form-container {
+        padding: 1rem;
+    }
+    
+    .contact-header h2 {
+        font-size: 1.75rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}

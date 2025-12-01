@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizzez | Carta</title>
+    <link rel="icon" href="src/img/logos/logo_Kizzez02.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/styleInicio.css">
+    <link rel="stylesheet" href="src/css/styleCarta.css">
+    <link rel="stylesheet" href="src/css/styleUsuario.css">
+</head>
+<body class="bg-custom-dark">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- BARRA SUPERIOR: horario y teléfono -->
+    <div class="bg-dark border-bottom border-accent py-2">
+        <div class="container d-flex justify-content-between small text-white-50">
+            <div><i class="bi bi-clock me-1"></i> Lun - Dom: 07:00 - 21:00</div>
+            <div><i class="bi bi-telephone me-1"></i> +51 954 651 321 • Envíos en <strong class="text-gold">24h</strong></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky-top w-100">
+        <nav class="navbar navbar-expand-md navbar-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Inicio Kizzez">
+                    <img src="src/img/logos/logo_Kizzez.png" alt="Logo Kizzez" class="rounded-circle" width="64" height="64" loading="lazy">
+                    <span class="fw-bold">KIZZEZ</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav text-uppercase fw-semibold">
+                        <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item px-2"><a class="nav-link active" href="carta.html">Carta</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item px-2"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <!-- Dropdown usuario -->
+                    <div class="dropdown">
+                        <a class="text-white text-decoration-none d-flex align-items-center dropdown-toggle" href="#" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="button">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="login.html" data-action="login">Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="registrarse.html" data-action="register">Registrarse</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Carrito -->
+                    <!-- Carrito Modal Trigger -->
+                    <a href="#" class="text-white text-decoration-none position-relative" 
+                    data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Carrito">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold text-dark" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container my-5">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="display-5 fw-bold text-gold mb-3">Nuestra Carta</h1>
+                <p class="lead text-white-70">Descubre nuestra selección de cafés premium y delicias artesanales</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <ul class="nav category-tabs" id="categoryTabs" role="tablist">
+                    <!-- Las pestañas de categorías se cargarán dinámicamente -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <aside class="col-md-3 mb-4">
+                <div class="filter-section">
+                    <h6 class="text-uppercase fw-bold mb-3">Buscar</h6>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-dark text-light border-accent" id="search-input"
+                            placeholder="Buscar producto...">
+                        <button class="btn btn-outline-light" id="search-button"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="text-uppercase fw-bold mb-3">Ordenar por</h6>
+                    <select class="form-select bg-dark text-light border-accent" id="sort-select">
+                        <option value="default">Recomendados</option>
+                        <option value="price-desc">Precio Mayor a Menor</option>
+                        <option value="price-asc">Precio Menor a Mayor</option>
+                        <option value="rating">Popularidad</option>
+                        <option value="name">Nombre A-Z</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="text-uppercase fw-bold mb-3">Precio</h6>
+                    <input type="range" class="form-range" id="price-range" min="0" max="50" step="5" value="50">
+                    <div class="d-flex justify-content-between text-white-70">
+                        <span>S/ 0</span>
+                        <span id="price-value">S/ 50</span>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="text-uppercase fw-bold mb-3">Tipos de Café</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-type" type="checkbox" value="Espresso" id="espresso">
+                        <label class="form-check-label text-white-70" for="espresso">Espresso</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-type" type="checkbox" value="Capuccino" id="capuccino">
+                        <label class="form-check-label text-white-70" for="capuccino">Capuccino</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-type" type="checkbox" value="Americano" id="americano">
+                        <label class="form-check-label text-white-70" for="americano">Americano</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-type" type="checkbox" value="Mocha" id="mocha">
+                        <label class="form-check-label text-white-70" for="mocha">Mocha</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="text-uppercase fw-bold mb-3">Marca</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-brand" type="checkbox" value="Lavazza" id="lavazza">
+                        <label class="form-check-label text-white-70" for="lavazza">Lavazza</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-brand" type="checkbox" value="Britt" id="britt">
+                        <label class="form-check-label text-white-70" for="britt">Britt</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-brand" type="checkbox" value="Nescafé" id="nescafe">
+                        <label class="form-check-label text-white-70" for="nescafe">Nescafé</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input filter-brand" type="checkbox" value="Starbucks" id="starbucks">
+                        <label class="form-check-label text-white-70" for="starbucks">Starbucks</label>
+                    </div>
+                </div>
+
+                <button class="btn clear-filters w-100" id="clear-filters">
+                    <i class="bi bi-x-circle me-1"></i> Limpiar Filtros
+                </button>
+            </aside>
+
+            <section class="col-md-9">
+                <div class="tab-content" id="categoryTabsContent">
+                    <!-- El contenido de cada categoría se cargará dinámicamente -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">KIZZEZ</h5>
+                    <p>Café de especialidad, repostería artesanal y un ambiente cálido para tus mejores momentos.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Contacto</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>Av. Principal 123, Los Olivos - Lima</p>
+                    <p><i class="bi bi-telephone me-2"></i>+51 954 651 321</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@kizzez.com</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-gold mb-3">Horario</h5>
+                    <p>Lunes - Domingo</p>
+                    <p>7:00 AM - 9:00 PM</p>
+                    <p class="text-gold">Delivery 24/7</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Kizzez Café. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL VISTA RÁPIDA -->
+    <div class="modal fade" id="productQuickViewModal" tabindex="-1" aria-labelledby="productQuickViewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark border-accent">
+                <div class="modal-header border-accent">
+                    <h5 class="modal-title text-gold" id="productQuickViewModalLabel">Detalle del Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 text-center">
+                            <img id="modal-product-image" src="" class="img-fluid rounded-circle bg-white p-2" alt="Imagen del producto" style="width:200px; height:200px; object-fit:cover;">
+                            <span id="modal-product-badge" class="badge bg-warning text-dark mt-3"></span>
+                        </div>
+                        <div class="col-md-7">
+                            <h3 id="modal-product-name" class="text-gold fw-bold"></h3>
+                            <p id="modal-product-description" class="text-white-70"></p>
+                            <p class="mb-1 text-white">Tamaño: <strong id="modal-product-size" class="text-gold"></strong></p>
+                            <h4 class="text-gold mt-3">Precio: <span id="modal-product-price" class="text-white"></span></h4>
+                            <div class="d-flex align-items-center mt-4">
+                                <button class="btn btn-outline-light me-2" id="decrease-quantity">-</button>
+                                <input type="number" id="modal-product-quantity" value="1" min="1" class="form-control text-center bg-dark text-white border-accent" style="width: 80px;">
+                                <button class="btn btn-outline-light ms-2" id="increase-quantity">+</button>
+                            </div>
+                            <button id="modal-add-to-cart-btn" class="btn btn-warning mt-4 w-100">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-accent">
+                <div class="modal-header border-accent">
+                    <h5 class="modal-title text-gold" id="cartModalLabel">
+                        <i class="bi bi-cart3 me-2"></i>Tu Carrito de Compras
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartModalContent">
+                        <!-- Contenido dinámico del carrito -->
+                        <div class="text-center text-white-50 py-4">
+                            <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                            <p class="mb-0">Tu carrito está vacío</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-accent">
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-white">Subtotal:</span>
+                            <span class="text-gold fw-bold fs-5" id="cartModalSubtotal">S/ 0.00</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="carrito.html" class="btn btn-warning btn-lg">
+                                <i class="bi bi-bag-check me-2"></i>Ver Carrito Completo
+                            </a>
+                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Seguir Comprando</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/scriptCarta.js"></script>
+    <script src="src/js/cartManager.js"></script>
+    <script src="src/js/userManager.js"></script>
+</body>
+</html>
