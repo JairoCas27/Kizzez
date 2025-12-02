@@ -7,11 +7,13 @@ C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizze
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\service\EmailServiceImpl.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\dto\OrderDto.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\controller\ActivityController.java
+C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\controller\PathController.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\dto\DashboardStatsDto.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\security\JwtTokenProvider.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\service\CouponService.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\dto\ReservationDto.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\service\ReservationService.java
+C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\config\FrontendResourceConfig.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\service\DailyCashService.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\service\OrderService.java
 C:\Users\Jairo\OneDrive\Desktop\Cafeteria-Kizzez\backend\src\main\java\com\kizzez\controller\CouponController.java

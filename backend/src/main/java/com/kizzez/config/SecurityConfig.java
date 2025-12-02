@@ -44,62 +44,31 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource())) // 🔥 AGREGAR ESTA LÍNEA
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
-            .exceptionHandling(exception -> exception.authenticationEntryPoint(jwtAuthenticationEntryPoint))
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> 
-                auth.requestMatchers("/api/auth/**").permitAll()
-                    .requestMatchers("/api/products/available").permitAll()
-                    .requestMatchers("/api/categories/active").permitAll()
-                    .requestMatchers("/api/reservations").permitAll()
-                    .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**").permitAll()
-                    .anyRequest().authenticated()
+                auth.anyRequest().permitAll()  
             );
-        
-        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         
         return http.build();
     }
     
-    // 🔥 AGREGAR ESTE MÉTODO PARA CONFIGURAR CORS
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         
-        // Permitir todos los orígenes (en producción, especifica los dominios)
         configuration.setAllowedOriginPatterns(List.of("*"));
-        
-        // Métodos HTTP permitidos
-        configuration.setAllowedMethods(Arrays.asList(
-            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
-        ));
-        
-        // Headers permitidos
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList(
-            "authorization", 
-            "content-type", 
-            "x-auth-token", 
-            "Authorization",
-            "X-Requested-With",
-            "Accept",
-            "Origin",
-            "Access-Control-Request-Method",
+            "authorization", "content-type", "x-auth-token", "Authorization",
+            "X-Requested-With", "Accept", "Origin", "Access-Control-Request-Method",
             "Access-Control-Request-Headers"
         ));
-        
-        // Headers expuestos
         configuration.setExposedHeaders(Arrays.asList(
-            "x-auth-token", 
-            "Authorization",
-            "Access-Control-Allow-Origin",
+            "x-auth-token", "Authorization", "Access-Control-Allow-Origin",
             "Access-Control-Allow-Credentials"
         ));
-        
-        // Permitir credenciales
         configuration.setAllowCredentials(true);
-        
-        // Tiempo de vida del preflight request
         configuration.setMaxAge(3600L);
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

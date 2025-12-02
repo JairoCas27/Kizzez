@@ -14,6 +14,7 @@ com\kizzez\service\PasswordResetService.class
 com\kizzez\dto\ResetPasswordRequest.class
 com\kizzez\entity\Coupon.class
 com\kizzez\dto\PasswordResetRequest.class
+com\kizzez\controller\PathController.class
 com\kizzez\entity\Category.class
 com\kizzez\repository\ProductRepository.class
 com\kizzez\controller\ReservationController.class
@@ -55,6 +56,7 @@ com\kizzez\dto\AuthRequest.class
 com\kizzez\dto\UserDto.class
 com\kizzez\repository\AuditLogRepository.class
 com\kizzez\service\EmailService.class
+com\kizzez\config\FrontendResourceConfig.class
 com\kizzez\entity\DailyCash.class
 com\kizzez\repository\ReservationRepository.class
 com\kizzez\dto\ActivityLogDto.class
